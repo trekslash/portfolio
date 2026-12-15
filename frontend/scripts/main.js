@@ -31,7 +31,6 @@ const initProjectFilter = () => {
     document.querySelectorAll('[data-module="all_projects"]').forEach((module) => {
         const buttons = module.querySelectorAll('[data-filter]');
         const projects = module.querySelectorAll('.projects > a');
-        const count = module.querySelector('.count');
 
         buttons.forEach((button) => {
             button.addEventListener('click', () => {
@@ -40,7 +39,6 @@ const initProjectFilter = () => {
                 projects.forEach((project) => {
                     project.hidden = filter !== 'all' && project.dataset.type !== filter;
                 });
-                if (count) count.textContent = `[${[...projects].filter((p) => !p.hidden).length}]`;
             });
         });
     });
