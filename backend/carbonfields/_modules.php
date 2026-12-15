@@ -62,6 +62,49 @@ Container::make('post_meta', 'Module')
                 Field::make('textarea', 'text', 'Text rechts')
                     ->set_help_text('Optionaler kurzer Text neben dem Titel'),
             ])
+
+
+            // → memory (Über mich: Memory-Spiel mit Facts)
+            ->add_fields('memory', 'Memory', [
+                Field::make('text', 'eyebrow', 'Eyebrow'),
+                Field::make('text', 'title', 'Titel'),
+                Field::make('textarea', 'text', 'Text')
+                    ->set_help_text('Kurze Anleitung, z. B. «Finde die Paare und lerne mich kennen.»'),
+                Field::make('complex', 'pairs', 'Paare (Facts)')
+                    ->set_help_text('Genau 3 Paare = 6 Karten. Leer lassen = Standard-Facts (Kamera, Hobby, Mag ich nicht).')
+                    ->setup_labels(['plural_name' => 'Paare', 'singular_name' => 'Paar'])
+                    ->set_max(3)
+                    ->add_fields([
+                        Field::make('text', 'label', 'Kategorie')
+                            ->set_help_text('Steht auf der Karte, z. B. «Kamera»')
+                            ->set_required(),
+                        Field::make('text', 'fact', 'Fact')
+                            ->set_help_text('Erscheint, wenn das Paar gefunden ist, z. B. «Sony-Liebhaberin»')
+                            ->set_required(),
+                        Field::make('select', 'icon', 'Icon')
+                            ->set_options(memory_icon_options()),
+                        Field::make('image', 'image', 'Bild statt Icon (optional)'),
+                    ]),
+            ])
+
+
+            // → competencies (Über mich: Kompetenzen mit 3 Fotos)
+            ->add_fields('competencies', 'Kompetenzen', [
+                Field::make('text', 'eyebrow', 'Eyebrow'),
+                Field::make('textarea', 'title', 'Titel')
+                    ->set_help_text('Zeilenumbruch = neue Zeile im Titel'),
+                Field::make('textarea', 'text', 'Text'),
+                Field::make('complex', 'items', 'Kompetenzen')
+                    ->set_help_text('Leer lassen = Kamera, Schnitt, Colorgrading, WordPress, Pagebuilder')
+                    ->setup_labels(['plural_name' => 'Kompetenzen', 'singular_name' => 'Kompetenz'])
+                    ->add_fields([
+                        Field::make('text', 'title', 'Kompetenz')->set_required(),
+                        Field::make('text', 'description', 'Beschreibung (optional)'),
+                    ]),
+                Field::make('media_gallery', 'images', 'Fotos')
+                    ->set_type(['image'])
+                    ->set_help_text('3 Fotos aus der Mediathek, das Querformat zuerst.'),
+            ])
             // todo: add new modules here
             // → SETTINGS
             ->set_layout('tabbed-vertical')
@@ -96,6 +139,13 @@ function render_modules (): void {
                 break;
             case 'all_projects':
                 $module['selection'] = get_all_project_ids();
+                break;
+            case 'memory':
+                $module['pairs'] = get_memory_pairs($module['pairs'] ?? []);
+                break;
+            case 'competencies':
+                $module['items'] = get_competency_items($module['items'] ?? []);
+                $module['images'] = get_competency_images($module['images'] ?? []);
                 break;
                 // todo: add data modifications for modules here as a new case
         }

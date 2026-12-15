@@ -46,13 +46,19 @@ const initProjectFilter = () => {
 
 initProjectFilter();
 
-// → Ansatz: Einträge und Text gestaffelt einblenden, sobald sie ins Bild scrollen
+// → Ansatz und Kompetenzen: Einträge gestaffelt einblenden, sobald sie ins Bild scrollen
 const initApproachStagger = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) return;
 
-    document.querySelectorAll('[data-module="approach"]').forEach((module) => {
-        const elements = module.querySelectorAll('.items > .item, :scope > .text');
+    // Modul => Elemente, die nacheinander erscheinen
+    const groups = {
+        approach: '.items > .item, :scope > .text',
+        competencies: '.items > .item',
+    };
+
+    document.querySelectorAll('[data-module="approach"], [data-module="competencies"]').forEach((module) => {
+        const elements = module.querySelectorAll(groups[module.dataset.module]);
         if (!elements.length) return;
 
         elements.forEach((element, index) => {
@@ -73,3 +79,115 @@ const initApproachStagger = () => {
 };
 
 initApproachStagger();
+
+// → Memory (Über mich): Paare finden, bei jedem Paar erscheint ein Fact
+const initMemory = () => {
+    document.querySelectorAll('[data-module="memory"]').forEach((module) => {
+        const board = module.querySelector('.board');
+        const cards = [...module.querySelectorAll('.card')];
+        const facts = [...module.querySelectorAll('.fact')];
+        const status = module.querySelector('.status');
+        const restart = module.querySelector('.restart');
+        if (!board || cards.length < 2) return;
+
+        let open = [];
+        let locked = false;
+        let found = 0;
+        const pairCount = cards.length / 2;
+
+        const label = (card, index) => {
+            const position = `Karte ${index + 1}`;
+            if (card.classList.contains('is-matched')) return `${position}: ${card.dataset.label}, gefunden`;
+            if (card.classList.contains('is-flipped')) return `${position}: ${card.dataset.label}`;
+            return `${position}, verdeckt`;
+        };
+        const updateLabels = () => {
+            [...board.children].forEach((card, index) => card.setAttribute('aria-label', label(card, index)));
+        };
+
+        const shuffle = () => {
+            const order = [...cards];
+            for (let i = order.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [order[i], order[j]] = [order[j], order[i]];
+            }
+            order.forEach((card) => board.appendChild(card));
+        };
+
+        const setFact = (fact, visible) => {
+            fact.classList.toggle('is-found', visible);
+            fact.querySelector('.fact-text').setAttribute('aria-hidden', String(!visible));
+        };
+
+        const reset = () => {
+            open = [];
+            locked = false;
+            found = 0;
+            cards.forEach((card) => {
+                card.classList.remove('is-flipped', 'is-matched');
+                card.removeAttribute('aria-disabled');
+            });
+            facts.forEach((fact) => setFact(fact, false));
+            restart.hidden = true;
+            status.textContent = '';
+            shuffle();
+            updateLabels();
+        };
+
+        cards.forEach((card) => {
+            card.addEventListener('click', () => {
+                if (locked || card.classList.contains('is-flipped')) return;
+
+                card.classList.add('is-flipped');
+                open.push(card);
+                updateLabels();
+                if (open.length < 2) {
+                    status.textContent = `${card.dataset.label} aufgedeckt.`;
+                    return;
+                }
+
+                const [first, second] = open;
+                open = [];
+
+                if (first.dataset.pair === second.dataset.pair) {
+                    [first, second].forEach((c) => {
+                        c.classList.add('is-matched');
+                        c.setAttribute('aria-disabled', 'true');
+                    });
+                    const fact = facts.find((f) => f.dataset.pair === first.dataset.pair);
+                    if (fact) setFact(fact, true);
+                    found++;
+                    updateLabels();
+
+                    const text = fact ? `${fact.querySelector('.fact-label').textContent}: ${fact.querySelector('.fact-text').textContent}` : first.dataset.label;
+                    if (found === pairCount) {
+                        status.textContent = `Paar gefunden – ${text}. Alle Paare gefunden!`;
+                        restart.hidden = false;
+                    } else {
+                        status.textContent = `Paar gefunden – ${text}.`;
+                    }
+                    return;
+                }
+
+                locked = true;
+                status.textContent = `${second.dataset.label} – leider kein Paar.`;
+                setTimeout(() => {
+                    first.classList.remove('is-flipped');
+                    second.classList.remove('is-flipped');
+                    locked = false;
+                    updateLabels();
+                }, 1100);
+            });
+        });
+
+        restart.addEventListener('click', () => {
+            reset();
+            board.firstElementChild.focus();
+        });
+
+        module.classList.add('is-ready');
+        reset();
+    });
+};
+
+initMemory();
