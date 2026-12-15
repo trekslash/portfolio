@@ -17,10 +17,12 @@ $data = $args['data'];
             ?>
         <?php endforeach; ?>
 
-        <div><a class="button" href="<?= esc_url($project['link-extern']) ?>" target="_blank" rel="noopener">
-            Alle Projekte
-            <span aria-hidden="true">→</span>
-        </a>
-        </div>
+        <?php if (!empty($data['all-projects-url'])) : ?>
+            <div><a class="button" href="<?= esc_url($data['all-projects-url']) ?>">
+                Alle Projekte
+                <span aria-hidden="true">→</span>
+            </a>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
