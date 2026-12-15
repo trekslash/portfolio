@@ -1075,3 +1075,18 @@
         height: 48px;
     }
 }
+
+/* → Gestaffeltes Einblenden (siehe main.js), z. B. Einträge im Modul Ansatz */
+.stagger {
+    opacity: 0;
+    transform: translateY(1.5rem);
+
+    &.is-visible {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 0.6s ease,
+            transform 0.6s ease;
+        transition-delay: calc(var(--stagger-index, 0) * 0.15s);
+    }
+}

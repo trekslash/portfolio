@@ -45,3 +45,31 @@ const initProjectFilter = () => {
 };
 
 initProjectFilter();
+
+// → Ansatz: Einträge und Text gestaffelt einblenden, sobald sie ins Bild scrollen
+const initApproachStagger = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    document.querySelectorAll('[data-module="approach"]').forEach((module) => {
+        const elements = module.querySelectorAll('.items > .item, :scope > .text');
+        if (!elements.length) return;
+
+        elements.forEach((element, index) => {
+            element.classList.add('stagger');
+            element.style.setProperty('--stagger-index', index);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                elements.forEach((element) => element.classList.add('is-visible'));
+                observer.disconnect();
+            });
+        }, { threshold: 0.2 });
+
+        observer.observe(module.querySelector('.items') || elements[0]);
+    });
+};
+
+initApproachStagger();
