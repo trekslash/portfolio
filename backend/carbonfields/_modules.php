@@ -57,7 +57,10 @@ Container::make('post_meta', 'Module')
 
             // → all_projects
             ->add_fields('all_projects', 'Alle Projekte', [
-                Field::make('text', 'title', 'Titel'),
+                Field::make('text', 'title', 'Titel')
+                    ->set_help_text('Leer lassen = Seitentitel'),
+                Field::make('textarea', 'text', 'Text rechts')
+                    ->set_help_text('Optionaler kurzer Text neben dem Titel'),
             ])
             // todo: add new modules here
             // → SETTINGS
