@@ -54,6 +54,12 @@ function render_modules (): void {
     if (empty($modules)) {
         return;
     }
+
+    // -> Startseite: "Ansatz" immer vor "Übersicht Projekte" anzeigen
+    if (is_front_page()) {
+        $modules = order_front_page_modules($modules);
+    }
+
     foreach ($modules as $module) {
         // -> Modifiziere die Daten des Moduls, falls nötig, basierend auf dem Modultyp
         switch ($module['_type']) {
@@ -79,4 +85,19 @@ function render_modules (): void {
             ]
         );
     }
+}
+
+// -> Verschiebt alle "approach"-Module direkt vor das erste "overview_projects"-Modul
+function order_front_page_modules (array $modules): array {
+    $approach = array_values(array_filter($modules, fn($m) => $m['_type'] === 'approach'));
+    if (empty($approach)) {
+        return $modules;
+    }
+    $rest = array_values(array_filter($modules, fn($m) => $m['_type'] !== 'approach'));
+    $index = array_search('overview_projects', array_column($rest, '_type'), true);
+    if ($index === false) {
+        return $modules;
+    }
+    array_splice($rest, $index, 0, $approach);
+    return $rest;
 }
