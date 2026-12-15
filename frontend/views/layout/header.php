@@ -20,5 +20,8 @@ $current_path = untrailingslashit(strtok($_SERVER['REQUEST_URI'] ?? '/', '?'));
             <?php endforeach; ?>
         </ul>
     </nav>
-    <img class="bialetti" src="<?= get_template_directory_uri() ?>/frontend/assets/images/bialetti.png" alt="Gezeichnete Bialetti-Espressokanne" width="168" height="240">
+    <span class="bialetti" data-cursor="hover">
+        <img src="<?= get_template_directory_uri() ?>/frontend/assets/images/bialetti.png" alt="Gezeichnete Bialetti-Espressokanne" width="168" height="240">
+        <span class="bialetti__bubble" aria-hidden="true">Bialetti näh?</span>
+    </span>
 </header>
