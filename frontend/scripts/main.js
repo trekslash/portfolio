@@ -25,3 +25,25 @@ const initCursor = () => {
 };
 
 initCursor();
+
+// → Filter auf der Seite «Alle Projekte»: blendet Projekte nach Projekttyp ein/aus
+const initProjectFilter = () => {
+    document.querySelectorAll('[data-module="all_projects"]').forEach((module) => {
+        const buttons = module.querySelectorAll('[data-filter]');
+        const projects = module.querySelectorAll('.projects > a');
+        const count = module.querySelector('.count');
+
+        buttons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const filter = button.dataset.filter;
+                buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+                projects.forEach((project) => {
+                    project.hidden = filter !== 'all' && project.dataset.type !== filter;
+                });
+                if (count) count.textContent = `[${[...projects].filter((p) => !p.hidden).length}]`;
+            });
+        });
+    });
+};
+
+initProjectFilter();
