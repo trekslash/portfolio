@@ -1,19 +1,27 @@
 <?php
 $menu = get_menu_by_slug('legal');
-$logo = get_globals_logo()
+$mail = 'hallo@nathalietschanz.ch';
+$vimeo = 'https://vimeo.com/user242395071';
 ?>
 
 <footer data-layout="footer">
-    <img class="logo" src="<?= $logo['src'] ?>" alt="<?= $logo['alt'] ?>">
-    <nav class="nav-container">
-        <ul class="nav">
-            <?php foreach ($menu as $item) : ?>
+    <a class="footer-mail" href="mailto:<?= $mail ?>"><?= $mail ?></a>
+
+    <div class="footer-bottom">
+        <p class="footer-copyright">&copy; Nathalie Tschanz <?= date('Y') ?></p>
+        <nav class="nav-container" aria-label="Footer">
+            <ul class="nav">
                 <li class="nav-item">
-                    <a target="<?= $item['target'] ?>" href="<?= $item['url'] ?>">
-                        <?= $item['title'] ?>
-                    </a>
+                    <a href="<?= $vimeo ?>" target="_blank" rel="noopener">Vimeo</a>
                 </li>
-            <?php endforeach; ?>
-        </ul>
-    </nav>
+                <?php foreach ($menu as $item) : ?>
+                    <li class="nav-item">
+                        <a target="<?= $item['target'] ?>" href="<?= $item['url'] ?>">
+                            <?= $item['title'] ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </nav>
+    </div>
 </footer>

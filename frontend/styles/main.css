@@ -103,6 +103,9 @@
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #ddd;
+    .logo-link {
+        display: inline-flex;
+    }
     img.logo {
         height: 30px;
     }
@@ -190,24 +193,75 @@
     }
 }
 [data-layout="footer"] {
-    padding: var(--gap-around);
+    padding: 5rem var(--padding-left) 2rem;
     background-color: var(--color-accent);
-    img.logo {
-        height: 30px;
+    color: var(--color-heading);
+
+    .footer-mail {
+        display: inline-block;
+        font: 600 clamp(1.35rem, 5.5vw, 3.5rem)/1.15 "Clash Display", sans-serif;
+        color: var(--color-heading);
+        text-decoration: underline;
+        text-decoration-color: var(--color-style);
+        text-decoration-thickness: 3px;
+        text-underline-offset: 0.2em;
+        word-break: break-word;
+        transition: text-decoration-thickness 0.3s ease;
     }
+
+    .footer-mail:hover {
+        text-decoration-thickness: 6px;
+    }
+
+    .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem 2rem;
+        margin-top: 4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgb(0 0 0 / 0.25);
+    }
+
+    .footer-copyright {
+        margin: 0;
+        font: 400 0.9rem/1.4 "Inter", sans-serif;
+    }
+
     .nav-container {
         .nav {
             list-style: none;
             display: flex;
-            flex-direction: row;
-            justify-content: flex-end;
-            align-self: center;
-            gap: 20px;
+            flex-wrap: wrap;
+            gap: 0.5rem 2rem;
+            margin: 0;
+            padding: 0;
 
             a {
+                font: 400 0.9rem/1.4 "Inter", sans-serif;
+                color: var(--color-heading);
                 text-decoration: none;
-                color: var(--color-white);
+                background-image: linear-gradient(var(--color-style), var(--color-style));
+                background-size: 0 2px;
+                background-position: 0 100%;
+                background-repeat: no-repeat;
+                transition: background-size 0.3s ease;
             }
+
+            a:hover,
+            a:focus-visible {
+                background-size: 100% 2px;
+            }
+        }
+    }
+
+    @media (max-width: 700px) {
+        padding: 3.5rem 1.25rem 1.5rem;
+
+        .footer-bottom {
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
 }
