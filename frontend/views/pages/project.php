@@ -1,6 +1,6 @@
 <?php
 $project = get_project_by_id(get_the_ID());
-$related_id = get_related_project_id(get_the_ID());
+$related_ids = get_related_project_ids(get_the_ID());
 ?>
 
 <main data-layout="project" data-project-type="<?= esc_attr($project['type']) ?>">
@@ -60,9 +60,17 @@ $related_id = get_related_project_id(get_the_ID());
         </div>
     </section>
 
-    <?php if ($project['type'] === 'fotografie' && $project['gallery']) : ?>
-        <section class="project-gallery" aria-label="Galerie">
-            <?php foreach ($project['gallery'] as $image) : ?>
+    <?php
+    // Fotografie und Webdesign: Bilder als Masonry-Galerie
+    $gallery = match ($project['type']) {
+        'fotografie' => $project['gallery'],
+        'webdesign' => $project['web_images'],
+        default => [],
+    };
+    ?>
+    <?php if ($gallery) : ?>
+        <section class="project-gallery project-gallery--<?= esc_attr($project['type']) ?>" aria-label="Galerie">
+            <?php foreach ($gallery as $image) : ?>
                 <figure class="project-gallery__item">
                     <img src="<?= esc_url($image['src']) ?>" alt="<?= esc_attr($image['alt']) ?>" loading="lazy">
                 </figure>
@@ -94,40 +102,32 @@ $related_id = get_related_project_id(get_the_ID());
         </section>
     <?php endif; ?>
 
-    <?php if ($project['type'] === 'webdesign' && $project['web_images']) : ?>
-        <section class="project-web">
-            <?php foreach ($project['web_images'] as $image) : ?>
-                <figure class="project-web__item">
-                    <img src="<?= esc_url($image['src']) ?>" alt="<?= esc_attr($image['alt']) ?>" loading="lazy">
-                </figure>
-            <?php endforeach; ?>
-        </section>
-    <?php endif; ?>
-
     <section class="output">
         <p class="eyebrow">Output</p>
         <h2><?= esc_html($project['output_text']) ?></h2>
     </section>
 
-    <?php if ($related_id) : ?>
-        <?php $related = get_project_by_id($related_id); ?>
+    <?php if ($related_ids) : ?>
         <section class="project-next">
-            <a class="project-next__link" href="<?= esc_url($related['link']) ?>">
-                <div class="project-next__text">
-                    <p class="eyebrow">Nächstes Projekt</p>
-                    <h2><?= esc_html($related['title']) ?></h2>
-                    <?php if ($related['project_categories']) : ?>
-                        <h5><?= esc_html(implode(', ', $related['project_categories'])) ?></h5>
-                    <?php endif; ?>
-                    <span class="button">
-                        Projekt ansehen
-                        <span aria-hidden="true">→</span>
-                    </span>
-                </div>
-                <div class="project-next__media">
-                    <?php get_template_part('frontend/views/modules/media', null, ['media' => $related['image-main']]); ?>
-                </div>
-            </a>
+            <p class="eyebrow"><?= count($related_ids) > 1 ? 'Weitere Projekte' : 'Nächstes Projekt' ?></p>
+            <div class="project-next__list">
+                <?php foreach ($related_ids as $related_id) : ?>
+                    <?php $related = get_project_by_id($related_id); ?>
+                    <a class="project-next__link" href="<?= esc_url($related['link']) ?>">
+                        <div class="project-next__media">
+                            <?php get_template_part('frontend/views/modules/media', null, ['media' => $related['image-main']]); ?>
+                        </div>
+                        <h2><?= esc_html($related['title']) ?></h2>
+                        <?php if ($related['project_categories']) : ?>
+                            <h5><?= esc_html(implode(', ', $related['project_categories'])) ?></h5>
+                        <?php endif; ?>
+                        <span class="button">
+                            Projekt ansehen
+                            <span aria-hidden="true">→</span>
+                        </span>
+                    </a>
+                <?php endforeach; ?>
+            </div>
         </section>
     <?php endif; ?>
 </main>

@@ -51,11 +51,9 @@ Container::make('post_meta', 'Projekt')
             ->set_conditional_logic($only_for('video')),
 
         // -> Webdesign
-        Field::make('image', 'web-image-1', 'Webdesign – Bild 1')
-            ->set_conditional_logic($only_for('webdesign')),
-        Field::make('image', 'web-image-2', 'Webdesign – Bild 2')
-            ->set_conditional_logic($only_for('webdesign')),
-        Field::make('image', 'web-image-3', 'Webdesign – Bild 3')
+        Field::make('media_gallery', 'web-gallery', 'Webdesign – Bilder (Masonry)')
+            ->set_type(['image'])
+            ->set_help_text('Screenshots/Mockups der Website, werden als Masonry-Raster angezeigt. Reihenfolge per Drag & Drop.')
             ->set_conditional_logic($only_for('webdesign')),
         Field::make('text', 'link-extern', 'Link zur Website')
             ->set_attribute('type', 'url')
@@ -65,8 +63,8 @@ Container::make('post_meta', 'Projekt')
 
         // -> Abschluss (alle Projekttypen)
         Field::make('textarea', 'output-text', 'Output – Text')->set_required(),
-        Field::make('association', 'related-project', 'Querverweis: weiteres Projekt')
+        Field::make('association', 'related-project', 'Querverweis: weitere Projekte')
             ->set_types([['type' => 'post', 'post_type' => 'project']])
-            ->set_max(1)
-            ->set_help_text('Optional. Ohne Auswahl wird automatisch das nächste Projekt verlinkt.'),
+            ->set_max(PROJECT_RELATED_MAX)
+            ->set_help_text('Optional, bis zu ' . PROJECT_RELATED_MAX . ' Projekte. Es werden immer mindestens ' . PROJECT_RELATED_MIN . ' angezeigt: Fehlende werden automatisch mit den nächsten Projekten ergänzt.'),
     ]);
