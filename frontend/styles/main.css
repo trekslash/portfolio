@@ -929,8 +929,8 @@
     }
 
     &.is-hover::after {
-        width: 56px;
-        height: 56px;
+        width: 40px;
+        height: 40px;
     }
 
     &.is-down::after {
