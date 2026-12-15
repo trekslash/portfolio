@@ -1,6 +1,8 @@
 <?php
 
 const PROJECT_TYPES = ['fotografie', 'video', 'webdesign'];
+const PROJECT_RELATED_MIN = 2;
+const PROJECT_RELATED_MAX = 3;
 
 function get_project_by_id(int $id):array {
     $type = carbon_get_post_meta($id, 'project-type');
@@ -49,7 +51,8 @@ function get_project_by_id(int $id):array {
         'gallery' => $media(carbon_get_post_meta($id, 'gallery') ?: []),
         'vimeo_embed' => get_vimeo_embed_url(carbon_get_post_meta($id, 'vimeo-link') ?: ''),
         'bts' => $bts,
-        'web_images' => $media([
+        // Fallback auf die früheren Einzelfelder web-image-1..3, falls die Galerie noch leer ist
+        'web_images' => $media(carbon_get_post_meta($id, 'web-gallery') ?: [
             carbon_get_post_meta($id, 'web-image-1'),
             carbon_get_post_meta($id, 'web-image-2'),
             carbon_get_post_meta($id, 'web-image-3'),
@@ -71,25 +74,35 @@ function get_vimeo_embed_url(string $url): string {
     return 'https://player.vimeo.com/video/' . $match[1] . '?' . http_build_query($query);
 }
 
-// -> Querverweis: ausgewähltes Projekt oder sonst das nächste Projekt (nach Datum, am Ende wieder von vorne)
-function get_related_project_id(int $id): ?int {
-    $selected = carbon_get_post_meta($id, 'related-project');
-    if (!empty($selected[0]['id']) && (int) $selected[0]['id'] !== $id && get_post_status($selected[0]['id']) === 'publish') {
-        return (int) $selected[0]['id'];
+// -> Querverweis: ausgewählte Projekte, auf mindestens PROJECT_RELATED_MIN ergänzt mit den nächsten Projekten (nach Datum, am Ende wieder von vorne)
+function get_related_project_ids(int $id): array {
+    $related = [];
+    foreach (carbon_get_post_meta($id, 'related-project') ?: [] as $item) {
+        $related_id = (int) ($item['id'] ?? 0);
+        if ($related_id && $related_id !== $id && get_post_status($related_id) === 'publish' && !in_array($related_id, $related, true)) {
+            $related[] = $related_id;
+        }
+    }
+    if (count($related) >= PROJECT_RELATED_MIN) {
+        return array_slice($related, 0, PROJECT_RELATED_MAX);
     }
 
-    $ids = get_posts([
+    $ids = array_map('intval', get_posts([
         'post_type' => 'project',
         'post_status' => 'publish',
         'posts_per_page' => -1,
         'orderby' => 'date',
         'order' => 'DESC',
         'fields' => 'ids',
-    ]);
-    $ids = array_map('intval', $ids);
-    if (count($ids) < 2) return null;
-
+    ]));
     $index = array_search($id, $ids, true);
-    if ($index === false) return $ids[0];
-    return $ids[($index + 1) % count($ids)];
+    $start = $index === false ? 0 : $index + 1;
+    $count = count($ids);
+    for ($i = 0; $i < $count && count($related) < PROJECT_RELATED_MIN; $i++) {
+        $candidate = $ids[($start + $i) % $count];
+        if ($candidate !== $id && !in_array($candidate, $related, true)) {
+            $related[] = $candidate;
+        }
+    }
+    return $related;
 }
