@@ -767,18 +767,14 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: 12px;
-        height: 12px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
         background-color: var(--color-style);
         transform: translate(-50%, -50%);
         transition:
             width 0.25s ease,
-            height 0.25s ease,
-            background-color 0.25s ease,
-            border-color 0.25s ease;
-        border: 2px solid var(--color-style);
-        box-sizing: border-box;
+            height 0.25s ease;
     }
 
     &.is-visible {
@@ -786,18 +782,17 @@
     }
 
     &.is-hover::after {
-        width: 44px;
-        height: 44px;
-        background-color: color-mix(in srgb, var(--color-style) 20%, transparent);
+        width: 56px;
+        height: 56px;
     }
 
     &.is-down::after {
-        width: 8px;
-        height: 8px;
+        width: 16px;
+        height: 16px;
     }
 
     &.is-hover.is-down::after {
-        width: 36px;
-        height: 36px;
+        width: 48px;
+        height: 48px;
     }
 }
