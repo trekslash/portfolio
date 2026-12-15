@@ -42,7 +42,22 @@ Container::make('post_meta', 'Module')
                             'type' => 'post',
                             'post_type' => 'project',
                         ]
-                    ])
+                    ]),
+                Field::make('association', 'all-projects-page', 'Seite für «Alle Projekte»-Button')
+                    ->set_help_text('Leer lassen = Seite mit der Adresse /projekte wird verlinkt')
+                    ->set_max(1)
+                    ->set_types([
+                        [
+                            'type' => 'post',
+                            'post_type' => 'page',
+                        ]
+                    ]),
+            ])
+
+
+            // → all_projects
+            ->add_fields('all_projects', 'Alle Projekte', [
+                Field::make('text', 'title', 'Titel'),
             ])
             // todo: add new modules here
             // → SETTINGS
@@ -74,6 +89,10 @@ function render_modules (): void {
                 $module['selection'] = array_map(function($item) {
                     return (int) $item['id'];
                 }, $module['selection']);
+                $module['all-projects-url'] = get_all_projects_url($module['all-projects-page'] ?? []);
+                break;
+            case 'all_projects':
+                $module['selection'] = get_all_project_ids();
                 break;
                 // todo: add data modifications for modules here as a new case
         }

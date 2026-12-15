@@ -62,6 +62,28 @@ function get_project_by_id(int $id):array {
     ];
 }
 
+// -> Alle veröffentlichten Projekte, egal welche Kategorie (neueste zuerst)
+function get_all_project_ids(): array {
+    return array_map('intval', get_posts([
+        'post_type' => 'project',
+        'post_status' => 'publish',
+        'posts_per_page' => -1,
+        'orderby' => 'date',
+        'order' => 'DESC',
+        'fields' => 'ids',
+    ]));
+}
+
+// -> Link für den «Alle Projekte»-Button: gewählte Seite, sonst die Seite /projekte
+function get_all_projects_url(array $association = []): string {
+    $page_id = (int) ($association[0]['id'] ?? 0);
+    if ($page_id && get_post_status($page_id) === 'publish') {
+        return get_permalink($page_id);
+    }
+    $page = get_page_by_path('projekte');
+    return $page ? get_permalink($page) : '';
+}
+
 // -> Vimeo-Link (vimeo.com/123, vimeo.com/123/hash, player.vimeo.com/video/123?h=hash) in eine Embed-URL umwandeln
 function get_vimeo_embed_url(string $url): string {
     if (!preg_match('~vimeo\.com/(?:.*?/)?(?:video/)?(\d+)(?:/([a-z0-9]+))?~i', $url, $match)) {
