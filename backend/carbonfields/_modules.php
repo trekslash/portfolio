@@ -16,17 +16,6 @@ Container::make('post_meta', 'Module')
                 Field::make('image', 'image', 'Bild')->set_required(),
             ])
 
-            // → overview_projects
-            ->add_fields('overview_projects', 'Übersicht Projekte', [
-                Field::make('text', 'title', 'Titel')->set_required(),
-                Field::make('association', 'selection', 'Auswahl Projekte')
-                    ->set_types([
-                        [
-                            'type' => 'post',
-                            'post_type' => 'project',
-                        ]
-                    ])
-            ])
 
             // → approach
             ->add_fields('approach', 'Ansatz', [
@@ -43,6 +32,18 @@ Container::make('post_meta', 'Module')
                 Field::make('textarea', 'text', 'Text'),
             ])
 
+
+            // → overview_projects
+            ->add_fields('overview_projects', 'Übersicht Projekte', [
+                Field::make('text', 'title', 'Titel')->set_required(),
+                Field::make('association', 'selection', 'Auswahl Projekte')
+                    ->set_types([
+                        [
+                            'type' => 'post',
+                            'post_type' => 'project',
+                        ]
+                    ])
+            ])
             // todo: add new modules here
             // → SETTINGS
             ->set_layout('tabbed-vertical')
