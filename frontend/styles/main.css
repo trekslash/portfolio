@@ -211,20 +211,24 @@
             letter-spacing: var(--letter-spacing-h5);
             text-transform: uppercase;
         }
+    }
 
+    .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 2.5rem;
+        padding: 1rem 1.6rem;
+        border-radius: 999px;
+        background-color: var(--color-accent);
+        color: var(--color-black);
+        font: var(--font-body);
+        text-decoration: none;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-        .button {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-top: 2.5rem;
-            padding: 1rem 1.6rem;
-            border-radius: 999px;
-            background-color: var(--color-accent);
-            color: var(--color-black);
-            font: var(--font-body);
-            text-decoration: none;
-        }
+    .button:hover {
+        transform: scale(1.04);
     }
 
     .project-intro__right {
@@ -240,6 +244,55 @@
 
         &:last-child {
             border-bottom: 1px solid rgba(22, 22, 22, 0.2);
+        }
+    }
+
+    /* Fotografie: Masonry-Galerie */
+    .project-gallery {
+        columns: 3;
+        column-gap: 24px;
+    }
+
+    .project-gallery__item {
+        margin: 0 0 24px;
+        break-inside: avoid;
+
+        img {
+            height: auto;
+            max-height: none;
+        }
+    }
+
+    /* Video: Vimeo-Einbettung */
+    .project-video {
+        aspect-ratio: 16 / 9;
+        margin-bottom: 100px;
+        background-color: var(--color-heading);
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    }
+
+    /* Webdesign: 3 Bilder, erstes gross, zwei darunter */
+    .project-web {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 44px;
+    }
+
+    .project-web__item {
+        margin: 0;
+
+        &:first-child {
+            grid-column: 1 / -1;
+        }
+
+        &:not(:first-child) img {
+            aspect-ratio: 4 / 3;
         }
     }
 
@@ -289,6 +342,59 @@
 
     .output h2 {
     color: var(--color-white);}
+
+    /* Querverweis auf ein weiteres Projekt */
+    .project-next {
+        padding-block: 100px;
+    }
+
+    .project-next__link {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        column-gap: 8rem;
+        align-items: center;
+        color: inherit;
+        text-decoration: none;
+
+        .eyebrow {
+            font: var(--font-h5);
+            letter-spacing: var(--letter-spacing-h5);
+        }
+
+        h5 {
+            margin-top: 1rem;
+        }
+
+        img,
+        video {
+            aspect-ratio: 4 / 3;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        &:hover .button {
+            transform: scale(1.04);
+        }
+    }
+
+    .project-next__media {
+        overflow: clip;
+    }
+
+    .project-next__link:hover .project-next__media img,
+    .project-next__link:hover .project-next__media video {
+        transform: scale(1.03);
+    }
+}
+
+@media (max-width: 800px) {
+    [data-layout="project"] {
+        .project-gallery { columns: 2; column-gap: 12px; }
+        .project-gallery__item { margin-bottom: 12px; }
+        .project-web { grid-template-columns: 1fr; gap: 24px; }
+        .project-video { margin-bottom: 60px; }
+        .project-next__link { grid-template-columns: 1fr; row-gap: 2rem; }
+        .project-next__media { order: -1; }
+    }
 }
 
 /* Styling of all available module components. */

@@ -1,45 +1,47 @@
 <?php
 $project = get_project_by_id(get_the_ID());
-js_log($project);
+$related_id = get_related_project_id(get_the_ID());
 ?>
 
-<main data-layout="project">
+<main data-layout="project" data-project-type="<?= esc_attr($project['type']) ?>">
     <section class="hero">
-        <h1><?= $project['title'] ?></h1>
-        <h3><?= $project['lead'] ?></h3>
+        <h1><?= esc_html($project['title']) ?></h1>
+        <h3><?= esc_html($project['lead']) ?></h3>
 
         <div class="project-info">
                 <div class="project-info__item">
                     <h4>Kund:in</h4>
-                    <h6><?= $project['client'] ?></h6>
+                    <h6><?= esc_html($project['client']) ?></h6>
                 </div>
 
                 <div class="project-info__item">
                     <h4>Services</h4>
                      <h6 class="category">
                      <?php foreach ($project['project_categories'] as $category) : ?>
-                     <span class="category-item"><?= $category ?></span>
+                     <span class="category-item"><?= esc_html($category) ?></span>
                     <?php endforeach; ?>
                     </h6>
                 </div>
 
                 <div class="project-info__item">
                     <h4>Jahr</h4>
-                    <h6><?= $project['year'] ?></h6>
+                    <h6><?= esc_html($project['year']) ?></h6>
                 </div>
         </div>
     </section>
 
-    <?php get_template_part('frontend/views/modules/media', null, ['media' => $project['image-main']]); ?>
+    <div class="project-header">
+        <?php get_template_part('frontend/views/modules/media', null, ['media' => $project['image-main']]); ?>
+    </div>
 
     <section class="project-intro">
         <div class="project-intro__left">
             <p class="eyebrow">Das Resultat</p>
-            <h2><?= $project['subtitel'] ?></h2>
+            <h2><?= esc_html($project['subtitel']) ?></h2>
 
-            <?php if (!empty($project['link-extern'])) : ?>
+            <?php if ($project['type'] === 'webdesign' && !empty($project['link-extern'])) : ?>
                 <a class="button" href="<?= esc_url($project['link-extern']) ?>" target="_blank" rel="noopener">
-                    Resultat entdecken
+                    Website besuchen
                     <span aria-hidden="true">→</span>
                 </a>
             <?php endif; ?>
@@ -48,35 +50,84 @@ js_log($project);
         <div class="project-intro__right">
             <div class="project-intro__item">
                 <h4>Challenge</h4>
-                <p><?= $project['challenge_text'] ?></p>
+                <p><?= esc_html($project['challenge_text']) ?></p>
             </div>
 
             <div class="project-intro__item">
                 <h4>Fokus</h4>
-                <p><?= $project['focus_text'] ?></p>
+                <p><?= esc_html($project['focus_text']) ?></p>
             </div>
         </div>
     </section>
 
-    <section class="project-bts">
-        <figure class="project-bts__item project-bts__item--large">
-            <img src="<?= esc_url($project['bts_1']['src']) ?>" alt="<?= esc_attr($project['bts_1']['alt']) ?>">
-            <figcaption>01 / <?= esc_html($project['bts_1_caption']) ?></figcaption>
-        </figure>
+    <?php if ($project['type'] === 'fotografie' && $project['gallery']) : ?>
+        <section class="project-gallery" aria-label="Galerie">
+            <?php foreach ($project['gallery'] as $image) : ?>
+                <figure class="project-gallery__item">
+                    <img src="<?= esc_url($image['src']) ?>" alt="<?= esc_attr($image['alt']) ?>" loading="lazy">
+                </figure>
+            <?php endforeach; ?>
+        </section>
+    <?php endif; ?>
 
-        <figure class="project-bts__item project-bts__item--small">
-            <img src="<?= esc_url($project['bts_2']['src']) ?>" alt="<?= esc_attr($project['bts_2']['alt']) ?>">
-            <figcaption>02 / <?= esc_html($project['bts_2_caption']) ?></figcaption>
-        </figure>
-    </section>
+    <?php if ($project['type'] === 'video' && $project['vimeo_embed']) : ?>
+        <section class="project-video">
+            <iframe
+                src="<?= esc_url($project['vimeo_embed']) ?>"
+                title="<?= esc_attr($project['title']) ?> – Video"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy"></iframe>
+        </section>
+    <?php endif; ?>
+
+    <?php if ($project['type'] === 'video' && $project['bts']) : ?>
+        <section class="project-bts">
+            <?php foreach ($project['bts'] as $i => $bts) : ?>
+                <figure class="project-bts__item project-bts__item--<?= $i === 0 ? 'large' : 'small' ?>">
+                    <img src="<?= esc_url($bts['image']['src']) ?>" alt="<?= esc_attr($bts['image']['alt']) ?>" loading="lazy">
+                    <?php if (!empty($bts['caption'])) : ?>
+                        <figcaption><?= sprintf('%02d', $i + 1) ?> / <?= esc_html($bts['caption']) ?></figcaption>
+                    <?php endif; ?>
+                </figure>
+            <?php endforeach; ?>
+        </section>
+    <?php endif; ?>
+
+    <?php if ($project['type'] === 'webdesign' && $project['web_images']) : ?>
+        <section class="project-web">
+            <?php foreach ($project['web_images'] as $image) : ?>
+                <figure class="project-web__item">
+                    <img src="<?= esc_url($image['src']) ?>" alt="<?= esc_attr($image['alt']) ?>" loading="lazy">
+                </figure>
+            <?php endforeach; ?>
+        </section>
+    <?php endif; ?>
 
     <section class="output">
         <p class="eyebrow">Output</p>
         <h2><?= esc_html($project['output_text']) ?></h2>
     </section>
 
-
-
-
-
+    <?php if ($related_id) : ?>
+        <?php $related = get_project_by_id($related_id); ?>
+        <section class="project-next">
+            <a class="project-next__link" href="<?= esc_url($related['link']) ?>">
+                <div class="project-next__text">
+                    <p class="eyebrow">Nächstes Projekt</p>
+                    <h2><?= esc_html($related['title']) ?></h2>
+                    <?php if ($related['project_categories']) : ?>
+                        <h5><?= esc_html(implode(', ', $related['project_categories'])) ?></h5>
+                    <?php endif; ?>
+                    <span class="button">
+                        Projekt ansehen
+                        <span aria-hidden="true">→</span>
+                    </span>
+                </div>
+                <div class="project-next__media">
+                    <?php get_template_part('frontend/views/modules/media', null, ['media' => $related['image-main']]); ?>
+                </div>
+            </a>
+        </section>
+    <?php endif; ?>
 </main>
