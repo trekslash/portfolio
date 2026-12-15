@@ -739,3 +739,65 @@
 
 /* BREAKPOINT: xxs */
 @media (max-width: 400px) {}
+
+/* → Eigener Cursor (siehe main.js) */
+.has-custom-cursor,
+.has-custom-cursor * {
+    cursor: none !important;
+}
+
+.has-custom-cursor input[type="text"],
+.has-custom-cursor input[type="email"],
+.has-custom-cursor input[type="search"],
+.has-custom-cursor textarea {
+    cursor: text !important;
+}
+
+.cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--color-style);
+        transform: translate(-50%, -50%);
+        transition:
+            width 0.25s ease,
+            height 0.25s ease,
+            background-color 0.25s ease,
+            border-color 0.25s ease;
+        border: 2px solid var(--color-style);
+        box-sizing: border-box;
+    }
+
+    &.is-visible {
+        opacity: 1;
+    }
+
+    &.is-hover::after {
+        width: 44px;
+        height: 44px;
+        background-color: color-mix(in srgb, var(--color-style) 20%, transparent);
+    }
+
+    &.is-down::after {
+        width: 8px;
+        height: 8px;
+    }
+
+    &.is-hover.is-down::after {
+        width: 36px;
+        height: 36px;
+    }
+}

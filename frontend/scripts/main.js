@@ -1,1 +1,27 @@
-console.log('hoi js')
+// → Eigener Cursor: violetter Punkt, über klickbaren Elementen ein grösserer Kreis
+const initCursor = () => {
+    // nur auf Geräten mit echter Maus, nicht bei "Bewegung reduzieren"
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const cursor = document.createElement('div');
+    cursor.className = 'cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursor);
+    document.documentElement.classList.add('has-custom-cursor');
+
+    const clickable = 'a, button, [role="button"], input[type="submit"], input[type="button"], label, select, summary, [data-cursor="hover"]';
+
+    document.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        cursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
+        cursor.classList.add('is-visible');
+        cursor.classList.toggle('is-hover', !!event.target.closest(clickable));
+    });
+
+    document.documentElement.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+    document.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
+    document.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
+};
+
+initCursor();
