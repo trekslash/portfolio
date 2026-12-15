@@ -2,6 +2,7 @@
 $menu = get_menu_by_slug('legal');
 $mail = 'hallo@nathalietschanz.ch';
 $vimeo = 'https://vimeo.com/user242395071';
+$linkedin = 'https://www.linkedin.com/in/nathalie-tschanz-316830221';
 ?>
 
 <footer data-layout="footer">
@@ -13,6 +14,9 @@ $vimeo = 'https://vimeo.com/user242395071';
             <ul class="nav">
                 <li class="nav-item">
                     <a href="<?= $vimeo ?>" target="_blank" rel="noopener">Vimeo</a>
+                </li>
+                <li class="nav-item">
+                    <a href="<?= $linkedin ?>" target="_blank" rel="noopener">LinkedIn</a>
                 </li>
                 <?php foreach ($menu as $item) : ?>
                     <li class="nav-item">
