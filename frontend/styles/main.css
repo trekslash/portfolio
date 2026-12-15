@@ -732,15 +732,6 @@
         text-align: left;
     }
 
-    .count {
-        font: var(--font-h5);
-        letter-spacing: var(--letter-spacing-h5);
-        color: var(--color-white);
-        opacity: 0.6;
-        vertical-align: top;
-        margin-left: 0.5rem;
-    }
-
     .text {
         color: var(--color-white);
         font: var(--font-body);
@@ -775,6 +766,16 @@
             width: 7px;
             height: 7px;
             border: 1px solid currentColor;
+            border-radius: 50%;
+        }
+
+        button:focus {
+            outline: none;
+        }
+
+        button:focus-visible {
+            outline: 1px solid var(--color-style);
+            outline-offset: 4px;
         }
 
         button:hover,

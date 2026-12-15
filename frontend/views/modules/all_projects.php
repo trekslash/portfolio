@@ -14,7 +14,7 @@ $filters = [
 
 <section data-module="all_projects">
     <header class="intro">
-        <h1 class="title"><?= esc_html($title) ?><sup class="count">[<?= $count ?>]</sup></h1>
+        <h1 class="title"><?= esc_html($title) ?></h1>
         <?php if (!empty($data['text'])) : ?>
             <p class="text"><?= nl2br(esc_html($data['text'])) ?></p>
         <?php endif; ?>
