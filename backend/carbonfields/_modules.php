@@ -125,6 +125,20 @@ Container::make('post_meta', 'Module')
                 Field::make('text', 'recipient', 'Empfänger-E-Mail')
                     ->set_help_text('Leer lassen = ' . CONTACT_DEFAULT_RECIPIENT),
             ])
+
+
+            // → cta_contact (Startseite: grosser Kontakt-Aufruf nach der Projektübersicht)
+            ->add_fields('cta_contact', 'Kontakt-CTA', [
+                Field::make('text', 'eyebrow', 'Eyebrow')
+                    ->set_default_value('Hast du eine Idee?')
+                    ->set_help_text('Leer lassen = «Hast du eine Idee?»'),
+                Field::make('text', 'title', 'Titel')
+                    ->set_default_value("Let's go.")
+                    ->set_help_text("Leer lassen = «Let's go.»"),
+                Field::make('text', 'email', 'E-Mail')
+                    ->set_default_value(CONTACT_DEFAULT_RECIPIENT)
+                    ->set_help_text('Leer lassen = ' . CONTACT_DEFAULT_RECIPIENT),
+            ])
             // todo: add new modules here
             // → SETTINGS
             ->set_layout('tabbed-vertical')
@@ -137,7 +151,7 @@ function render_modules (): void {
         return;
     }
 
-    // -> Startseite: "Ansatz" immer vor "Übersicht Projekte" anzeigen
+    // -> Startseite: "Ansatz" immer vor, "Kontakt-CTA" immer nach "Übersicht Projekte" anzeigen
     if (is_front_page()) {
         $modules = order_front_page_modules($modules);
     }
@@ -173,6 +187,13 @@ function render_modules (): void {
             case 'contact':
                 $module['status'] = get_contact_status();
                 break;
+            case 'cta_contact':
+                // Leere Felder: Standardtexte verwenden
+                $module['eyebrow'] = trim($module['eyebrow'] ?? '') ?: 'Hast du eine Idee?';
+                $module['title'] = trim($module['title'] ?? '') ?: "Let's go.";
+                $email = sanitize_email($module['email'] ?? '');
+                $module['email'] = is_email($email) ? $email : CONTACT_DEFAULT_RECIPIENT;
+                break;
                 // todo: add data modifications for modules here as a new case
         }
         // -> Laden des Templates basierend auf dem Modultyp und weitergeben der Daten
@@ -188,6 +209,7 @@ function render_modules (): void {
 
 // -> Verschiebt alle "approach"-Module direkt vor das erste "overview_projects"-Modul
 function order_front_page_modules (array $modules): array {
+    $modules = move_cta_after_overview($modules);
     $approach = array_values(array_filter($modules, fn($m) => $m['_type'] === 'approach'));
     if (empty($approach)) {
         return $modules;
@@ -198,5 +220,21 @@ function order_front_page_modules (array $modules): array {
         return $modules;
     }
     array_splice($rest, $index, 0, $approach);
+    return $rest;
+}
+
+// -> Verschiebt alle "cta_contact"-Module direkt hinter das letzte "overview_projects"-Modul
+function move_cta_after_overview (array $modules): array {
+    $cta = array_values(array_filter($modules, fn($m) => $m['_type'] === 'cta_contact'));
+    if (empty($cta)) {
+        return $modules;
+    }
+    $rest = array_values(array_filter($modules, fn($m) => $m['_type'] !== 'cta_contact'));
+    $types = array_column($rest, '_type');
+    $last = array_search('overview_projects', array_reverse($types, true), true);
+    if ($last === false) {
+        return $modules;
+    }
+    array_splice($rest, $last + 1, 0, $cta);
     return $rest;
 }
