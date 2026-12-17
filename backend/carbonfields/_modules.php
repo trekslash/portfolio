@@ -12,6 +12,15 @@ Container::make('post_meta', 'Module')
             ->add_fields('hero_front', 'Hero Startseite', [
                 Field::make('textarea', 'eyebrow', 'Eyebrow'),
                 Field::make('text', 'title', 'Titel')->set_required(),
+                // Laufschrift unter dem Titel (läuft endlos über das Bild)
+                Field::make('text', 'marquee', 'Laufschrift')
+                    ->set_default_value('Fotografie • Film • Webdesign')
+                    ->set_help_text('Läuft unter dem Titel über das Bild. Leer lassen = Standardtext.'),
+                Field::make('select', 'marquee-direction', 'Laufrichtung')
+                    ->set_options([
+                        'left'  => 'Nach links (wie im Beispielvideo)',
+                        'right' => 'Nach rechts',
+                    ]),
                 Field::make('textarea', 'subline', 'Subline'),
                 Field::make('image', 'image', 'Bild')->set_required(),
             ])
@@ -141,6 +150,9 @@ function render_modules (): void {
                 break;
             case 'hero_front':
                 $module['image'] = get_media_by_id($module['image']);
+                // Laufschrift: ohne Eingabe gilt der Standardtext
+                $module['marquee'] = trim($module['marquee'] ?? '') ?: 'Fotografie • Film • Webdesign';
+                $module['marquee-direction'] = ($module['marquee-direction'] ?? '') === 'right' ? 'right' : 'left';
                 break;
             case 'overview_projects':
                 $module['selection'] = array_map(function($item) {
