@@ -27,26 +27,6 @@ function get_memory_default_pairs(): array
     ];
 }
 
-// -> Standard-Intro unter dem Memory-Titel
-const MEMORY_DEFAULT_TEXT = "Weil’s spielerisch mehr Spass macht…\nFinde die Paare und lerne mich kennen.";
-
-// -> Intro-Text in zwei Teile trennen: Einstieg (gross, mit Marker) und Aufforderung (violette Pille).
-//    Getrennt wird beim ersten Zeilenumbruch, sonst direkt nach «…» bzw. «...».
-function get_memory_intro(string $text): array
-{
-    $text = trim($text) ?: MEMORY_DEFAULT_TEXT;
-
-    $parts = preg_split('/\R/u', $text, 2);
-    if (count($parts) < 2) {
-        $parts = preg_split('/(?<=…|\.\.\.)\s*/u', $text, 2);
-    }
-
-    return [
-        'lead' => trim($parts[0]),
-        'cta' => trim($parts[1] ?? ''),
-    ];
-}
-
 // -> Paare fürs Memory aufbereiten: Bild laden, Icon prüfen, Standardwerte einsetzen
 function get_memory_pairs(array $pairs): array
 {
