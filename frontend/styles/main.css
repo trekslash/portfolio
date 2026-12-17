@@ -593,7 +593,8 @@
     align-content: center;
     row-gap: clamp(2rem, 5vw, 4rem);
     min-height: 90vh;
-    padding: clamp(4rem, 8vw, 10rem) clamp(1.5rem, 10vw, 15rem) clamp(4rem, 10vw, 15rem);
+    --hero-padding-x: clamp(1.5rem, 10vw, 15rem); /* Seitenrand, auch für die Laufschrift */
+    padding: clamp(4rem, 8vw, 10rem) var(--hero-padding-x) clamp(4rem, 10vw, 15rem);
     color: var(--color-black);
 
     & > .image {
@@ -646,18 +647,19 @@
         & .accent { color: var(--color-accent); }
     }
 
-    /* Laufschrift unter dem Titel: liegt in derselben Zelle wie das Bild
-       und läuft im unteren Teil über das Bild */
+    /* Laufschrift unter dem Titel: liegt in derselben Zeile wie das Bild,
+       läuft im unteren Teil über das Bild und über die ganze Fensterbreite
+       (negativer Rand hebt den Seitenrand der Section auf) */
     & > .marquee {
-        grid-column: 2;
+        grid-column: 1 / -1;
         grid-row: 1;
         align-self: end;
         position: relative;
         z-index: 1;
-        margin: 0 0 clamp(1.5rem, 5vw, 5rem);
+        margin: 0 calc(-1 * var(--hero-padding-x)) clamp(1rem, 2.5vw, 2.5rem);
         overflow: hidden;
         /* Ränder weich ausblenden wie im Beispielvideo */
-        mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 
         & .track {
             display: flex;
