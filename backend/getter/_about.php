@@ -8,7 +8,7 @@ function memory_icon_options(): array
 {
     return [
         'camera' => 'Kamera',
-        'bike' => '<circle cx="12" cy="32" r="7"/><circle cx="36" cy="32" r="7"/><path d="M12 32l8-12h12l-8 12zM32 20l4 12M20 20l-1-4M16 16h6M32 20l-1-5h4"/>',
+        'bike' => 'Velo / Bike',
         'mountain' => 'Berg',
         'bowl' => 'Essen / Schüssel',
         'film' => 'Film',
@@ -24,6 +24,26 @@ function get_memory_default_pairs(): array
         ['label' => 'Kamera', 'fact' => 'Sony-Liebhaberin', 'icon' => 'camera'],
         ['label' => 'Hobby', 'fact' => 'Biken, Freeriden, Klettern', 'icon' => 'bike'],
         ['label' => 'Mag ich nicht', 'fact' => 'Curry', 'icon' => 'bowl'],
+    ];
+}
+
+// -> Standard-Intro unter dem Memory-Titel
+const MEMORY_DEFAULT_TEXT = "Weil’s spielerisch mehr Spass macht…\nFinde die Paare und lerne mich kennen.";
+
+// -> Intro-Text in zwei Teile trennen: Einstieg (gross, mit Marker) und Aufforderung (violette Pille).
+//    Getrennt wird beim ersten Zeilenumbruch, sonst direkt nach «…» bzw. «...».
+function get_memory_intro(string $text): array
+{
+    $text = trim($text) ?: MEMORY_DEFAULT_TEXT;
+
+    $parts = preg_split('/\R/u', $text, 2);
+    if (count($parts) < 2) {
+        $parts = preg_split('/(?<=…|\.\.\.)\s*/u', $text, 2);
+    }
+
+    return [
+        'lead' => trim($parts[0]),
+        'cta' => trim($parts[1] ?? ''),
     ];
 }
 

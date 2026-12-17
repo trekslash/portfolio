@@ -9,6 +9,7 @@ foreach ($pairs as $index => $pair) {
     $cards[] = ['pair' => $index] + $pair;
 }
 $uid = 'memory-' . wp_unique_id();
+$intro = get_memory_intro($data['text'] ?? '');
 ?>
 
 <section data-module="memory" aria-labelledby="<?= esc_attr($uid) ?>-title">
@@ -17,7 +18,14 @@ $uid = 'memory-' . wp_unique_id();
             <p class="eyebrow"><?= esc_html($data['eyebrow']) ?></p>
         <?php endif; ?>
         <h2 class="title" id="<?= esc_attr($uid) ?>-title"><?= esc_html($data['title'] ?: 'Memory') ?></h2>
-        <p class="text"><?= nl2br(esc_html($data['text'] ?: 'Finde die Paare und lerne mich dabei kennen.')) ?></p>
+        <div class="text">
+            <!-- Einstieg: gross, mit Lime-Marker -->
+            <p class="text-lead"><span class="marker"><?= esc_html($intro['lead']) ?></span></p>
+            <?php if ($intro['cta']) : ?>
+                <!-- Aufforderung: violette Pille mit Pfeil zu den Karten -->
+                <p class="text-cta"><?= esc_html($intro['cta']) ?> <span class="arrow" aria-hidden="true">↓</span></p>
+            <?php endif; ?>
+        </div>
     </header>
 
     <div class="board" role="group" aria-label="Memory-Karten">
