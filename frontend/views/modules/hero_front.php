@@ -12,6 +12,25 @@ $data = $args['data'];
         <h1 class="title"><?= $data['title'] ?></h1>
     </div>
 
+    <?php
+    // Laufschrift: Der Text steht in zwei gleichen Gruppen hintereinander.
+    // Die CSS-Animation schiebt die Spur um genau eine Gruppe weiter,
+    // dann beginnt sie von vorn – so sieht man keinen Sprung.
+    $marquee = esc_html($data['marquee']);
+    ?>
+    <p class="marquee" data-direction="<?= esc_attr($data['marquee-direction']) ?>">
+        <span class="visually-hidden"><?= $marquee ?></span>
+        <span class="track" aria-hidden="true">
+            <?php for ($group = 0; $group < 2; $group++) : ?>
+                <span class="group">
+                    <?php for ($i = 0; $i < 3; $i++) : ?>
+                        <span class="item"><?= $marquee ?></span>
+                    <?php endfor; ?>
+                </span>
+            <?php endfor; ?>
+        </span>
+    </p>
+
     <?php if ($data['subline']) : ?>
         <p class="subline"><?= $data['subline'] ?></p>
     <?php endif; ?>

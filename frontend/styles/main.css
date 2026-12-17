@@ -646,6 +646,67 @@
         & .accent { color: var(--color-accent); }
     }
 
+    /* Laufschrift unter dem Titel: liegt in derselben Zelle wie das Bild
+       und läuft im unteren Teil über das Bild */
+    & > .marquee {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+        position: relative;
+        z-index: 1;
+        margin: 0 0 clamp(1.5rem, 5vw, 5rem);
+        overflow: hidden;
+        /* Ränder weich ausblenden wie im Beispielvideo */
+        mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+
+        & .track {
+            display: flex;
+            width: max-content;
+            animation: hero-marquee 20s linear infinite;
+        }
+
+        & .group,
+        & .item {
+            display: flex;
+            flex-shrink: 0;
+        }
+
+        /* Text: nur Kontur in Lime, Füllung durchsichtig */
+        & .item {
+            align-items: center;
+            font: var(--font-h1);
+            font-size: clamp(3rem, 6vw, 6.5rem);
+            line-height: 1.1;
+            letter-spacing: var(--letter-spacing-h1);
+            white-space: nowrap;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--color-accent);
+            transition: color 0.3s ease;
+
+            /* Abstand und Punkt zwischen den Wiederholungen */
+            &::after {
+                content: "•";
+                padding-inline: 0.4em;
+            }
+        }
+
+        /* Hover: Schrift füllt sich mit Lime */
+        &:hover .item { color: var(--color-accent); }
+
+        /* Andere Laufrichtung (im Backend wählbar) */
+        &[data-direction="right"] .track { animation-direction: reverse; }
+
+        /* Nur für Screenreader sichtbar */
+        & .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+    }
+
     & > .subline {
         grid-column: 2;
         grid-row: 2;
@@ -687,6 +748,9 @@
 
         & > .content { grid-column: 1; grid-row: 1; }
 
+        /* Mobile: Laufschrift bleibt über dem Bild */
+        & > .marquee { grid-column: 1; grid-row: 2; }
+
         & > .image {
             grid-column: 1;
             grid-row: 2;
@@ -708,6 +772,17 @@
         }
     }
 }
+/* Laufschrift: Spur um eine Gruppe (= die Hälfte) verschieben, dann nahtlos von vorn */
+@keyframes hero-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* Wer weniger Bewegung möchte: Laufschrift steht still */
+@media (prefers-reduced-motion: reduce) {
+    [data-module="hero_front"] .marquee .track { animation: none; }
+}
+
 [data-module="overview_projects"] {
     background-color: var(--color-heading);
     min-height: 80vh; /* statt height, sonst läuft der Inhalt über */
