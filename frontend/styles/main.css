@@ -162,6 +162,12 @@
         position: relative;
         display: inline-flex;
         flex-shrink: 0;
+        border-radius: 8px;
+
+        &:focus-visible {
+            outline: 2px solid var(--color-style);
+            outline-offset: 4px;
+        }
 
         img {
             height: 64px;
@@ -178,8 +184,8 @@
         right: calc(100% + 0.75rem);
         padding: 0.5rem 0.9rem;
         border-radius: 999px;
-        background-color: var(--color-style);
-        color: var(--color-white);
+        background-color: var(--color-accent);
+        color: var(--color-heading);
         font: 600 0.95rem/1.2 "Inter", sans-serif;
         white-space: nowrap;
         pointer-events: none;
@@ -191,7 +197,8 @@
             transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .bialetti:hover {
+    /* .is-active setzt main.js (Maus drüber, Fokus mit Tastatur, Antippen) */
+    .bialetti.is-active {
         img { transform: rotate(-8deg); }
 
         .bialetti__bubble {
@@ -1437,6 +1444,149 @@
     }
 }
 
+
+/* → Kontaktformular (Über mich, unter den Kompetenzen) */
+[data-module="contact"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+    padding: 120px var(--padding-right) 150px var(--padding-left);
+    border-top: 1px solid rgba(22, 22, 22, 0.2);
+    /* damit der fixierte Header beim Springen zu #kontakt nichts verdeckt */
+    scroll-margin-top: 100px;
+
+    & .eyebrow {
+        margin: 0 0 2rem;
+        color: var(--color-style);
+        font: var(--font-h5);
+        letter-spacing: var(--letter-spacing-h5);
+        text-transform: uppercase;
+    }
+
+    & .title {
+        margin: 0 0 2rem;
+    }
+
+    & .text {
+        margin: 0;
+        max-width: 32rem;
+    }
+
+    & .form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem 1.5rem;
+    }
+
+    & .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    & .field--full,
+    & .message,
+    & .submit {
+        grid-column: 1 / -1;
+    }
+
+    /* Honeypot: aus dem Bild geschoben, Bots füllen es trotzdem aus */
+    & .field--honeypot {
+        position: absolute;
+        left: -9999px;
+    }
+
+    & label {
+        color: var(--color-style);
+        font: var(--font-h5);
+        letter-spacing: var(--letter-spacing-h5);
+        text-transform: uppercase;
+    }
+
+    & input,
+    & textarea {
+        width: 100%;
+        padding: 0.75rem 0;
+        border: 0;
+        border-bottom: 1px solid rgba(22, 22, 22, 0.35);
+        border-radius: 0;
+        background: transparent;
+        color: var(--color-heading);
+        font: 400 1.25rem/1.5 "Inter", sans-serif;
+        transition: border-color 0.2s ease;
+
+        &:focus {
+            outline: none;
+            border-bottom: 2px solid var(--color-style);
+        }
+    }
+
+    & textarea {
+        resize: vertical;
+        min-height: 9rem;
+    }
+
+    & .submit {
+        justify-self: start;
+        padding: 1rem 2rem;
+        border: 0;
+        border-radius: 999px;
+        background-color: var(--color-accent);
+        color: var(--color-heading);
+        font: var(--font-h5);
+        letter-spacing: var(--letter-spacing-h5);
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease,
+            transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+        &:hover,
+        &:focus-visible {
+            background-color: var(--color-style);
+            color: var(--color-white);
+            transform: scale(1.04);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-style);
+            outline-offset: 3px;
+        }
+    }
+
+    & .message {
+        margin: 0;
+        padding: 1rem 1.25rem;
+        border-radius: 12px;
+    }
+
+    & .message--success {
+        background-color: var(--color-accent);
+    }
+
+    & .message--error {
+        background-color: var(--color-style);
+        color: var(--color-white);
+    }
+}
+
+@media (max-width: 900px) {
+    [data-module="contact"] {
+        grid-template-columns: 1fr;
+        row-gap: 48px;
+        padding: 80px 20px 100px;
+
+        & .title {
+            font-size: clamp(2.25rem, 11vw, 3.5rem);
+        }
+
+        & .form {
+            grid-template-columns: 1fr;
+        }
+    }
+}
 
 /* Styling of all available teaser components. */
 
