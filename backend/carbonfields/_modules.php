@@ -78,7 +78,8 @@ Container::make('post_meta', 'Module')
                 Field::make('text', 'eyebrow', 'Eyebrow'),
                 Field::make('text', 'title', 'Titel'),
                 Field::make('textarea', 'text', 'Text')
-                    ->set_help_text('Kurze Anleitung, z. B. «Finde die Paare und lerne mich kennen.»'),
+                    ->set_default_value(MEMORY_DEFAULT_TEXT)
+                    ->set_help_text('Erste Zeile = grosser Einstieg mit Marker, zweite Zeile = violette Aufforderung. Leer lassen für den Standardtext.'),
                 Field::make('complex', 'pairs', 'Paare (Facts)')
                     ->set_help_text('Genau 3 Paare = 6 Karten. Leer lassen = Standard-Facts (Kamera, Hobby, Mag ich nicht).')
                     ->setup_labels(['plural_name' => 'Paare', 'singular_name' => 'Paar'])
