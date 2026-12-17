@@ -105,6 +105,17 @@ Container::make('post_meta', 'Module')
                     ->set_type(['image'])
                     ->set_help_text('3 Fotos aus der Mediathek, das Querformat zuerst.'),
             ])
+
+
+            // → contact (Über mich: Kontaktformular, Anker #kontakt für die Bialetti im Header)
+            ->add_fields('contact', 'Kontaktformular', [
+                Field::make('text', 'eyebrow', 'Eyebrow'),
+                Field::make('textarea', 'title', 'Titel')
+                    ->set_help_text('Zeilenumbruch = neue Zeile im Titel. Leer lassen = «Lass uns reden.»'),
+                Field::make('textarea', 'text', 'Text'),
+                Field::make('text', 'recipient', 'Empfänger-E-Mail')
+                    ->set_help_text('Leer lassen = ' . CONTACT_DEFAULT_RECIPIENT),
+            ])
             // todo: add new modules here
             // → SETTINGS
             ->set_layout('tabbed-vertical')
@@ -146,6 +157,9 @@ function render_modules (): void {
             case 'competencies':
                 $module['items'] = get_competency_items($module['items'] ?? []);
                 $module['images'] = get_competency_images($module['images'] ?? []);
+                break;
+            case 'contact':
+                $module['status'] = get_contact_status();
                 break;
                 // todo: add data modifications for modules here as a new case
         }

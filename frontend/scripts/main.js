@@ -26,6 +26,49 @@ const initCursor = () => {
 
 initCursor();
 
+// → Bialetti im Header: Sprechblase «Bialetti näh?» per JavaScript zeigen, Klick führt zum Kontaktformular
+const initBialetti = () => {
+    const bialetti = document.querySelector('.bialetti');
+    if (!bialetti) return;
+
+    // Blase zeigen/verstecken = Klasse .is-active an- oder abschalten (Aussehen steht in main.css)
+    const show = () => bialetti.classList.add('is-active');
+    const hide = () => bialetti.classList.remove('is-active');
+
+    // Maus drüber / weg
+    bialetti.addEventListener('mouseenter', show);
+    bialetti.addEventListener('mouseleave', hide);
+
+    // Tastatur: mit Tab draufspringen zeigt die Blase auch
+    bialetti.addEventListener('focus', show);
+    bialetti.addEventListener('blur', hide);
+
+    bialetti.addEventListener('click', (event) => {
+        const url = new URL(bialetti.href);
+        const form = document.querySelector(url.hash);
+        const isTouch = !window.matchMedia('(hover: hover)').matches;
+
+        // Formular ist auf dieser Seite: nicht neu laden, sondern sanft hinscrollen
+        if (form && url.pathname === window.location.pathname) {
+            event.preventDefault();
+            show();
+            form.scrollIntoView({ behavior: 'smooth' });
+            history.replaceState(null, '', url.hash);
+            setTimeout(hide, 1200);
+            return;
+        }
+
+        // Handy/Tablet (kein Hover): Blase kurz zeigen, dann zur Seite mit dem Formular
+        if (isTouch) {
+            event.preventDefault();
+            show();
+            setTimeout(() => { window.location.href = bialetti.href; }, 700);
+        }
+    });
+};
+
+initBialetti();
+
 // → Filter auf der Seite «Alle Projekte»: blendet Projekte nach Projekttyp ein/aus
 const initProjectFilter = () => {
     document.querySelectorAll('[data-module="all_projects"]').forEach((module) => {
