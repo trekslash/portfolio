@@ -1,6 +1,6 @@
 <?php
 $menu = get_menu_by_slug('legal');
-$mail = 'hallo@nathalietschanz.ch';
+$mail = 'nathalie@nathalietschanz.ch';
 $vimeo = 'https://vimeo.com/user242395071';
 $linkedin = 'https://www.linkedin.com/in/nathalie-tschanz-316830221';
 ?>
