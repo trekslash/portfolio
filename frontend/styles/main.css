@@ -20,6 +20,8 @@
         /* fonts */
         --font-h1: 600 7.5rem/6.9rem "Clash Display", sans-serif;
         --letter-spacing-h1: -0.1rem;
+        /* Grosse Titel (Hero, Arbeiten, Alle Arbeiten): 9rem, auf schmalen Bildschirmen kleiner */
+        --font-size-title: min(9rem, 15vw);
 
         --font-h2: 600 3.5rem/1 "Clash Display", sans-serif;
         --letter-spacing-h3: 0.04625rem;
@@ -638,9 +640,11 @@
         margin: 0;
         color: var(--color-style);
         font: var(--font-h1);
+        font-size: var(--font-size-title);
         font-style: normal;
         letter-spacing: var(--letter-spacing-h1);
         line-height: 0.95;
+        text-transform: uppercase;
         white-space: nowrap;
 
         & > span { display: block; }
@@ -886,7 +890,7 @@
     .title {
         color: var(--color-white);
         font: var(--font-h1);
-        font-size: clamp(4rem, 14vw, 12rem);
+        font-size: var(--font-size-title);
         line-height: 0.9;
         letter-spacing: var(--letter-spacing-h1);
         text-transform: uppercase;
