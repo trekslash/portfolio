@@ -18,10 +18,13 @@ $data = $args['data'];
         <?php endforeach; ?>
 
         <?php if (!empty($data['all-projects-url'])) : ?>
-            <div><a class="button" href="<?= esc_url($data['all-projects-url']) ?>">
-                Alle Projekte
-                <span aria-hidden="true">→</span>
-            </a>
+            <div>
+                <a class="button" href="<?= esc_url($data['all-projects-url']) ?>" aria-label="Alle Projekte ansehen">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 4v16M4 12h16"/>
+                    </svg>
+                </a>
             </div>
         <?php endif; ?>
     </div>
