@@ -16,10 +16,13 @@ $data = $args['data'];
     // Laufschrift: Der Text steht in zwei gleichen Gruppen hintereinander.
     // Die CSS-Animation schiebt die Spur um genau eine Gruppe weiter,
     // dann beginnt sie von vorn – so sieht man keinen Sprung.
+    // Mit Link (Seite «Alle Projekte») wird sie ein <a>, sonst bleibt sie ein <p>.
     $marquee = esc_html($data['marquee']);
+    $url = $data['marquee-url'] ?? '';
+    $tag = $url ? 'a' : 'p';
     ?>
-    <p class="marquee" data-direction="<?= esc_attr($data['marquee-direction']) ?>">
-        <span class="visually-hidden"><?= $marquee ?></span>
+    <<?= $tag ?> class="marquee" data-direction="<?= esc_attr($data['marquee-direction']) ?>"<?= $url ? ' href="' . esc_url($url) . '"' : '' ?>>
+        <span class="visually-hidden"><?= $marquee ?><?= $url ? ' – alle Projekte ansehen' : '' ?></span>
         <span class="track" aria-hidden="true">
             <?php for ($group = 0; $group < 2; $group++) : ?>
                 <span class="group">
@@ -29,7 +32,7 @@ $data = $args['data'];
                 </span>
             <?php endfor; ?>
         </span>
-    </p>
+    </<?= $tag ?>>
 
     <?php if ($data['subline']) : ?>
         <p class="subline"><?= $data['subline'] ?></p>

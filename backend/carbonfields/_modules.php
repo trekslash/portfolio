@@ -167,6 +167,8 @@ function render_modules (): void {
                 // Laufschrift: ohne Eingabe gilt der Standardtext
                 $module['marquee'] = trim($module['marquee'] ?? '') ?: 'Fotografie • Film • Webdesign';
                 $module['marquee-direction'] = ($module['marquee-direction'] ?? '') === 'right' ? 'right' : 'left';
+                // Klick auf die Laufschrift führt zur Seite «Alle Projekte» (/projekte)
+                $module['marquee-url'] = get_all_projects_url();
                 break;
             case 'overview_projects':
                 $module['selection'] = array_map(function($item) {

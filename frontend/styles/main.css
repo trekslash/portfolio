@@ -651,6 +651,8 @@
        läuft im unteren Teil über das Bild und über die ganze Fensterbreite
        (negativer Rand hebt den Seitenrand der Section auf) */
     & > .marquee {
+        display: block; /* auch als Link (<a>) ein Block */
+        text-decoration: none;
         grid-column: 1 / -1;
         grid-row: 1;
         align-self: end;
