@@ -8,7 +8,7 @@
  */
 
 // -> An diese Adresse geht die Nachricht, wenn im Backend nichts eingetragen ist
-const CONTACT_DEFAULT_RECIPIENT = 'hallo@nathalietschanz.ch';
+const CONTACT_DEFAULT_RECIPIENT = 'nathalie@nathalietschanz.ch';
 
 // -> Name der Aktion, die das Formular an admin-post.php schickt
 const CONTACT_ACTION = 'portfolio_contact';
