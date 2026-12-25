@@ -794,11 +794,12 @@
     flex-direction: column;
     align-items: center; /* horizontal zentrieren */
     justify-content: center; /* optional: auch vertikal zentrieren */
+    padding-top: 120px;
 
-    .title-white {
-        color: #fff !important;
-        text-align: center;
-        margin-bottom: 30px;
+    /* Aussehen des Titels: siehe gemeinsame Regel vor "all_projects" */
+    .title {
+        width: 80%; /* gleiche Breite wie .projects, damit die linke Kante stimmt */
+        margin-bottom: 20px;
     }
 
     .button {
@@ -878,6 +879,21 @@
         }
     }
 }
+
+/* Grosser Projekte-Titel: gleich auf der Startseite und auf /projekte */
+[data-module="overview_projects"],
+[data-module="all_projects"] {
+    .title {
+        color: var(--color-white);
+        font: var(--font-h1);
+        font-size: clamp(4rem, 14vw, 12rem);
+        line-height: 0.9;
+        letter-spacing: var(--letter-spacing-h1);
+        text-transform: uppercase;
+        text-align: left;
+    }
+}
+
 [data-module="all_projects"] {
     background-color: var(--color-heading);
     min-height: 80vh;
@@ -890,16 +906,6 @@
         align-items: center;
         max-width: 1400px;
         margin: 0 auto 60px;
-    }
-
-    .title {
-        color: var(--color-white);
-        font: var(--font-h1);
-        font-size: clamp(4rem, 14vw, 12rem);
-        line-height: 0.9;
-        letter-spacing: var(--letter-spacing-h1);
-        text-transform: uppercase;
-        text-align: left;
     }
 
     .text {
@@ -1014,6 +1020,9 @@
 }
 
 @media (max-width: 700px) {
+    [data-module="overview_projects"] {
+        padding-top: 80px;
+    }
     [data-module="all_projects"] {
         padding: 80px 20px 60px;
 

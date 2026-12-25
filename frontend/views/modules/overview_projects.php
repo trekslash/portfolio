@@ -3,7 +3,7 @@ $data = $args['data'];
 ?>
 
 <section data-module="overview_projects">
-    <h2 class="title-white"><?= $data['title'] ?></h2>
+    <h2 class="title"><?= esc_html($data['title']) ?></h2>
     <div class="projects">
         <?php foreach ($data['selection'] as $project_id) : ?>
             <?php
