@@ -73,6 +73,19 @@ Container::make('post_meta', 'Module')
             ])
 
 
+            // → portrait (Über mich: Portrait, optional mit Text daneben)
+            ->add_fields('portrait', 'Portrait', [
+                Field::make('image', 'image', 'Bild')
+                    ->set_required()
+                    ->set_help_text('Am besten ein Hochformat. Wird im Format 4:5 und in Schwarzweiss angezeigt.'),
+                Field::make('text', 'eyebrow', 'Eyebrow (optional)'),
+                Field::make('textarea', 'title', 'Titel (optional)')
+                    ->set_help_text('Zeilenumbruch = neue Zeile im Titel'),
+                Field::make('textarea', 'text', 'Text (optional)')
+                    ->set_help_text('Eyebrow, Titel und Text stehen links neben dem Bild. Alles leer lassen = nur das Bild, zentriert.'),
+            ])
+
+
             // → memory (Über mich: Memory-Spiel mit Facts)
             ->add_fields('memory', 'Memory', [
                 Field::make('text', 'eyebrow', 'Eyebrow'),
@@ -178,6 +191,9 @@ function render_modules (): void {
                 break;
             case 'all_projects':
                 $module['selection'] = get_all_project_ids();
+                break;
+            case 'portrait':
+                $module['image'] = get_media_by_id($module['image'] ?? 0, 'l');
                 break;
             case 'memory':
                 $module['pairs'] = get_memory_pairs($module['pairs'] ?? []);
