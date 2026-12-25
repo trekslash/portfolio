@@ -806,18 +806,16 @@
         margin-bottom: 20px;
     }
 
+    /* «Alle Projekte»: Kreis mit Plus, gleich gross wie der Pfeil-Kreis im Hero */
     .button {
-        display: flex;
-        width: fit-content;
+        display: grid;
+        place-items: center;
+        width: 4rem;
+        aspect-ratio: 1;
         margin: 2.5rem auto 0; /* statt margin-left: auto */
-        align-items: center;
-        gap: 0.75rem;
-        padding: 1rem 1.6rem;
-        border-radius: 999px;
+        border-radius: 50%;
         background-color: var(--color-accent);
         color: var(--color-black);
-        font: var(--font-body);
-        text-decoration: none;
         transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
