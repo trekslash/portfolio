@@ -23,4 +23,12 @@
 }
 
 /*--- Clash Display (Titel) ---*/
-/* Wird in header.php direkt von Fontshare geladen. */
+/* Die Schriftdatei liegt nur lokal und auf dem Server, nicht im öffentlichen Repo (siehe .gitignore).
+   Download: https://www.fontshare.com/fonts/clash-display */
+@font-face {
+    font-family: 'Clash Display';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../assets/fonts/ClashDisplay-Semibold.woff2') format('woff2');
+}
