@@ -73,8 +73,12 @@ Container::make('post_meta', 'Module')
             ])
 
 
-            // → portrait (Über mich: Portrait)
+            // → portrait (Über mich: Eyebrow und Titel links, Portrait rechts)
             ->add_fields('portrait', 'Portrait', [
+                Field::make('text', 'eyebrow', 'Eyebrow')
+                    ->set_help_text('Leer lassen = «Über mich»'),
+                Field::make('text', 'title', 'Titel')
+                    ->set_help_text('Leer lassen = «Hei, ich bin Nathalie»'),
                 Field::make('image', 'image', 'Bild')
                     ->set_required()
                     ->set_help_text('Wird gleich gross wie das Bild auf der Startseite und in Schwarzweiss angezeigt.'),
@@ -83,10 +87,8 @@ Container::make('post_meta', 'Module')
 
             // → memory (Über mich: Memory-Spiel mit Facts)
             ->add_fields('memory', 'Memory', [
-                Field::make('text', 'eyebrow', 'Eyebrow'),
-                Field::make('text', 'title', 'Titel'),
                 Field::make('textarea', 'text', 'Text')
-                    ->set_help_text('Kurze Anleitung, z. B. «Finde die Paare und lerne mich kennen.»'),
+                    ->set_help_text('Kurze Anleitung über den Karten, z. B. «Finde die Paare und lerne mich kennen.»'),
                 Field::make('complex', 'pairs', 'Paare (Facts)')
                     ->set_help_text('Genau 3 Paare = 6 Karten. Leer lassen = Standard-Facts (Kamera, Hobby, Mag ich nicht).')
                     ->setup_labels(['plural_name' => 'Paare', 'singular_name' => 'Paar'])
@@ -188,6 +190,9 @@ function render_modules (): void {
                 $module['selection'] = get_all_project_ids();
                 break;
             case 'portrait':
+                // Leere Felder: Standardtexte verwenden
+                $module['eyebrow'] = trim($module['eyebrow'] ?? '') ?: 'Über mich';
+                $module['title'] = trim($module['title'] ?? '') ?: 'Hei, ich bin Nathalie';
                 $module['image'] = get_media_by_id($module['image'] ?? 0, 'l');
                 break;
             case 'memory':
