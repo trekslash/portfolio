@@ -1121,19 +1121,21 @@
 }
 
 
-/* → Portrait (Über mich): Eyebrow und Titel links, Bild rechts.
+/* → Portrait (Über mich): Bild links, Eyebrow und Titel rechts.
    Das Bild ist gleich gross wie im Hero der Startseite (hero_front). */
 [data-module="portrait"] {
     --hero-padding-x: clamp(1.5rem, 10vw, 15rem); /* wie hero_front */
     display: grid;
-    /* Titel | Bild | Seitenrand rechts */
-    grid-template-columns: 1fr calc(0.51 * (100% - 2 * var(--hero-padding-x))) var(--padding-right);
+    /* Seitenrand links | Bild | Titel */
+    grid-template-columns: var(--padding-left) calc(0.51 * (100% - 2 * var(--hero-padding-x))) 1fr;
     align-items: center;
     padding-top: 120px;
 
     & .content {
-        padding-left: var(--padding-left);
-        padding-right: 2rem;
+        grid-column: 3;
+        grid-row: 1;
+        padding-left: clamp(2rem, 6vw, 6rem);
+        padding-right: var(--padding-right);
     }
 
     & .eyebrow {
@@ -1149,6 +1151,8 @@
     }
 
     & .photo {
+        grid-column: 2;
+        grid-row: 1;
         height: 600px;
         margin: 0;
         overflow: hidden;
@@ -1176,7 +1180,9 @@
         row-gap: 40px;
         padding: 80px var(--hero-padding-x) 0;
 
+        /* Mobile: Titel über dem Bild */
         & .content {
+            grid-column: 1;
             padding: 0;
         }
 
@@ -1185,6 +1191,8 @@
         }
 
         & .photo {
+            grid-column: 1;
+            grid-row: 2;
             height: auto;
             aspect-ratio: 30.25 / 24.6875;
         }

@@ -73,7 +73,7 @@ Container::make('post_meta', 'Module')
             ])
 
 
-            // → portrait (Über mich: Eyebrow und Titel links, Portrait rechts)
+            // → portrait (Über mich: Portrait links, Eyebrow und Titel rechts)
             ->add_fields('portrait', 'Portrait', [
                 Field::make('text', 'eyebrow', 'Eyebrow')
                     ->set_help_text('Leer lassen = «Über mich»'),
