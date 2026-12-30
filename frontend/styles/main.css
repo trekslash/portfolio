@@ -721,6 +721,7 @@
     align-items: center; /* horizontal zentrieren */
     justify-content: center; /* optional: auch vertikal zentrieren */
     padding-top: 120px;
+    padding-bottom: 100px;
 
     /* Aussehen des Titels: siehe gemeinsame Regel vor "all_projects" */
     .title {
@@ -821,7 +822,7 @@
 [data-module="all_projects"] {
     background-color: var(--color-heading);
     min-height: 80vh;
-    padding: 120px var(--padding-right) 80px var(--padding-left);
+    padding: 120px var(--padding-right) 100px var(--padding-left);
 
     .intro {
         display: grid;
