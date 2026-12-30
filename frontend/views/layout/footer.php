@@ -1,8 +1,8 @@
 <?php
-$menu = get_menu_by_slug('legal');
 $mail = 'nathalie@nathalietschanz.ch';
 $vimeo = 'https://vimeo.com/user242395071';
 $linkedin = 'https://www.linkedin.com/in/nathalie-tschanz-316830221';
+$legal = home_url('/impressum-datenschutz/');
 ?>
 
 <footer data-layout="footer">
@@ -18,13 +18,9 @@ $linkedin = 'https://www.linkedin.com/in/nathalie-tschanz-316830221';
                 <li class="nav-item">
                     <a href="<?= $linkedin ?>" target="_blank" rel="noopener">LinkedIn</a>
                 </li>
-                <?php foreach ($menu as $item) : ?>
-                    <li class="nav-item">
-                        <a target="<?= $item['target'] ?>" href="<?= $item['url'] ?>">
-                            <?= $item['title'] ?>
-                        </a>
-                    </li>
-                <?php endforeach; ?>
+                <li class="nav-item">
+                    <a href="<?= $legal ?>">Impressum &amp; Datenschutz</a>
+                </li>
             </ul>
         </nav>
     </div>
