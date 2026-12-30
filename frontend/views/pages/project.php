@@ -42,7 +42,11 @@ $related_ids = get_related_project_ids(get_the_ID());
             <?php if ($project['type'] === 'webdesign' && !empty($project['link-extern'])) : ?>
                 <a class="button" href="<?= esc_url($project['link-extern']) ?>" target="_blank" rel="noopener">
                     Website besuchen
-                    <span aria-hidden="true">→</span>
+                    <!-- dünner Pfeil wie im Kontakt-CTA -->
+                    <svg class="button-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 12h16M13 5l7 7-7 7"/>
+                    </svg>
                 </a>
             <?php endif; ?>
         </div>
@@ -123,7 +127,11 @@ $related_ids = get_related_project_ids(get_the_ID());
                         <?php endif; ?>
                         <span class="button">
                             Projekt ansehen
-                            <span aria-hidden="true">→</span>
+                            <!-- dünner Pfeil wie im Kontakt-CTA -->
+                            <svg class="button-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 12h16M13 5l7 7-7 7"/>
+                            </svg>
                         </span>
                     </a>
                 <?php endforeach; ?>
