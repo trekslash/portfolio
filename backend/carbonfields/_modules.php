@@ -149,6 +149,23 @@ Container::make('post_meta', 'Module')
                     ->set_default_value('Kontakt')
                     ->set_help_text('Leer lassen = «Kontakt». Der Button führt zum Kontaktformular (#kontakt).'),
             ])
+
+
+            // → legal_text (Impressum & Datenschutz: Titel, dann beliebig viele Abschnitte)
+            ->add_fields('legal_text', 'Rechtstext (Impressum, Datenschutz)', [
+                Field::make('text', 'title', 'Titel')
+                    ->set_help_text('Leer lassen = Seitentitel'),
+                Field::make('complex', 'sections', 'Abschnitte')
+                    ->set_help_text('Pro Zwischentitel einen Abschnitt hinzufügen. Die Reihenfolge lässt sich per Ziehen ändern.')
+                    ->setup_labels(['plural_name' => 'Abschnitte', 'singular_name' => 'Abschnitt'])
+                    ->add_fields([
+                        Field::make('text', 'subtitle', 'Zwischentitel')
+                            ->set_help_text('Leer lassen = nur Grundtext, z. B. für die Einleitung'),
+                        Field::make('rich_text', 'text', 'Grundtext'),
+                    ])
+                    // Zwischentitel in der Kopfzeile anzeigen, damit man Abschnitte schnell findet
+                    ->set_header_template('<%- subtitle ? subtitle : "Ohne Zwischentitel" %>'),
+            ])
             // todo: add new modules here
             // → SETTINGS
             ->set_layout('tabbed-vertical')
@@ -214,6 +231,13 @@ function render_modules (): void {
                 $module['button'] = ($button === '' || $button === 'Kontakt aufnehmen') ? 'Kontakt' : $button;
                 // Ziel: Seite mit dem Kontaktformular (gleich wie die Bialetti im Header)
                 $module['url'] = get_contact_url();
+                break;
+            case 'legal_text':
+                $module['title'] = trim($module['title'] ?? '') ?: get_the_title();
+                // Ganz leere Abschnitte nicht anzeigen
+                $module['sections'] = array_filter($module['sections'] ?? [], function($section) {
+                    return trim($section['subtitle'] ?? '') !== '' || trim($section['text'] ?? '') !== '';
+                });
                 break;
                 // todo: add data modifications for modules here as a new case
         }
