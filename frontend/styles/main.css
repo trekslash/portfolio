@@ -1121,14 +1121,15 @@
 }
 
 
-/* → Portrait (Über mich) */
+/* → Portrait (Über mich): Bild gleich gross wie im Hero der Startseite (hero_front) */
 [data-module="portrait"] {
-    padding: 120px var(--padding-right) 0 var(--padding-left);
+    --hero-padding-x: clamp(1.5rem, 10vw, 15rem); /* wie hero_front */
+    padding: 120px var(--hero-padding-x) 0;
 
     & .photo {
-        max-width: 640px;
+        width: 51%;
+        height: 600px;
         margin: 0 auto;
-        aspect-ratio: 4 / 5;
         overflow: hidden;
 
         img {
@@ -1150,10 +1151,12 @@
 
 @media (max-width: 900px) {
     [data-module="portrait"] {
-        padding: 80px 20px 0;
+        padding-top: 80px;
 
         & .photo {
-            max-width: none;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 30.25 / 24.6875;
         }
     }
 }

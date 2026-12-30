@@ -77,7 +77,7 @@ Container::make('post_meta', 'Module')
             ->add_fields('portrait', 'Portrait', [
                 Field::make('image', 'image', 'Bild')
                     ->set_required()
-                    ->set_help_text('Am besten ein Hochformat. Wird im Format 4:5 und in Schwarzweiss angezeigt.'),
+                    ->set_help_text('Wird gleich gross wie das Bild auf der Startseite und in Schwarzweiss angezeigt.'),
             ])
 
 
