@@ -1123,37 +1123,11 @@
 
 /* → Portrait (Über mich) */
 [data-module="portrait"] {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: clamp(2rem, 6vw, 6rem);
-    align-items: end;
     padding: 120px var(--padding-right) 0 var(--padding-left);
 
-    /* ohne Text: nur das Bild, zentriert */
-    &.only-photo {
-        grid-template-columns: minmax(0, 640px);
-        justify-content: center;
-    }
-
-    & .eyebrow {
-        margin: 0 0 2rem;
-        color: var(--color-style);
-        font: var(--font-h5);
-        letter-spacing: var(--letter-spacing-h5);
-        text-transform: uppercase;
-    }
-
-    & .title {
-        margin: 0 0 2rem;
-    }
-
-    & .text {
-        margin: 0;
-        max-width: 32rem;
-    }
-
     & .photo {
-        margin: 0;
+        max-width: 640px;
+        margin: 0 auto;
         aspect-ratio: 4 / 5;
         overflow: hidden;
 
@@ -1175,14 +1149,11 @@
 }
 
 @media (max-width: 900px) {
-    [data-module="portrait"],
-    [data-module="portrait"].only-photo {
-        grid-template-columns: 1fr;
-        row-gap: 40px;
+    [data-module="portrait"] {
         padding: 80px 20px 0;
 
-        & .title {
-            font-size: clamp(2.25rem, 11vw, 3.5rem);
+        & .photo {
+            max-width: none;
         }
     }
 }
