@@ -73,16 +73,11 @@ Container::make('post_meta', 'Module')
             ])
 
 
-            // → portrait (Über mich: Portrait, optional mit Text daneben)
+            // → portrait (Über mich: Portrait)
             ->add_fields('portrait', 'Portrait', [
                 Field::make('image', 'image', 'Bild')
                     ->set_required()
                     ->set_help_text('Am besten ein Hochformat. Wird im Format 4:5 und in Schwarzweiss angezeigt.'),
-                Field::make('text', 'eyebrow', 'Eyebrow (optional)'),
-                Field::make('textarea', 'title', 'Titel (optional)')
-                    ->set_help_text('Zeilenumbruch = neue Zeile im Titel'),
-                Field::make('textarea', 'text', 'Text (optional)')
-                    ->set_help_text('Eyebrow, Titel und Text stehen links neben dem Bild. Alles leer lassen = nur das Bild, zentriert.'),
             ])
 
 
