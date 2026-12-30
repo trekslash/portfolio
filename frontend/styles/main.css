@@ -1,5 +1,5 @@
-@import "_fonts.css";
-@import "_resets.css";
+@import "_fonts.css?v=2";
+@import "_resets.css?v=2";
 
 /* Definition of base styles. */
 :root {
