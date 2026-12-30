@@ -146,8 +146,8 @@ Container::make('post_meta', 'Module')
                     ->set_default_value("Let's go.")
                     ->set_help_text("Leer lassen = «Let's go.»"),
                 Field::make('text', 'button', 'Button-Text')
-                    ->set_default_value('Kontakt aufnehmen')
-                    ->set_help_text('Leer lassen = «Kontakt aufnehmen». Der Button führt zum Kontaktformular (#kontakt).'),
+                    ->set_default_value('Kontakt')
+                    ->set_help_text('Leer lassen = «Kontakt». Der Button führt zum Kontaktformular (#kontakt).'),
             ])
             // todo: add new modules here
             // → SETTINGS
@@ -209,7 +209,9 @@ function render_modules (): void {
                 // Leere Felder: Standardtexte verwenden
                 $module['eyebrow'] = trim($module['eyebrow'] ?? '') ?: 'Hast du eine Idee?';
                 $module['title'] = trim($module['title'] ?? '') ?: "Let's go.";
-                $module['button'] = trim($module['button'] ?? '') ?: 'Kontakt aufnehmen';
+                $button = trim($module['button'] ?? '');
+                // Alter Standardtext «Kontakt aufnehmen» wird zu «Kontakt»
+                $module['button'] = ($button === '' || $button === 'Kontakt aufnehmen') ? 'Kontakt' : $button;
                 // Ziel: Seite mit dem Kontaktformular (gleich wie die Bialetti im Header)
                 $module['url'] = get_contact_url();
                 break;
