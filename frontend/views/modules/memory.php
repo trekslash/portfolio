@@ -8,17 +8,10 @@ foreach ($pairs as $index => $pair) {
     $cards[] = ['pair' => $index] + $pair;
     $cards[] = ['pair' => $index] + $pair;
 }
-$uid = 'memory-' . wp_unique_id();
 ?>
 
-<section data-module="memory" aria-labelledby="<?= esc_attr($uid) ?>-title">
-    <header class="intro">
-        <?php if (!empty($data['eyebrow'])) : ?>
-            <p class="eyebrow"><?= esc_html($data['eyebrow']) ?></p>
-        <?php endif; ?>
-        <h2 class="title" id="<?= esc_attr($uid) ?>-title"><?= esc_html($data['title'] ?: 'Memory') ?></h2>
-        <p class="text"><?= nl2br(esc_html($data['text'] ?: 'Finde die Paare und lerne mich dabei kennen.')) ?></p>
-    </header>
+<section data-module="memory" aria-label="Memory">
+    <p class="intro"><?= nl2br(esc_html($data['text'] ?: 'Finde die Paare und lerne mich dabei kennen.')) ?></p>
 
     <div class="board" role="group" aria-label="Memory-Karten">
         <?php foreach ($cards as $index => $card) : ?>
