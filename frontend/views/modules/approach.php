@@ -2,7 +2,7 @@
 $data = $args['data'];
 ?>
 
-<section data-module="approach">
+<section id="approach" data-module="approach">
     <?php if (!empty($data['eyebrow'])) : ?>
         <p class="eyebrow"><?= esc_html($data['eyebrow']) ?></p>
     <?php endif; ?>

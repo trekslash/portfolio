@@ -702,6 +702,9 @@
         &:hover { transform: translateY(4px); }
     }
 }
+[data-page="404"] {
+    padding: 120px var(--padding-right) 120px var(--padding-left);
+}
 /* Laufschrift: Spur um eine Gruppe (= die Hälfte) verschieben, dann nahtlos von vorn */
 @keyframes hero-marquee {
     from { transform: translateX(0); }
