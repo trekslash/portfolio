@@ -32,7 +32,7 @@ Grundlage für das Theme war das Starter-Theme aus dem Unterricht. Es trennt Bac
 
 **Die Bialetti:** Im Header stand lange nur der Platzhalter «hier kommt das bialetti». Daraus wurde zuerst eine Zeichnung, dann eine Zeichnung mit Sprechblase und schliesslich ein Link zum Kontaktformular.
 
-**Kontakt auf der Startseite:** Der Aufruf «Let’s go.» hatte zuerst einen dunklen Hintergrund und zeigte meine E-Mail-Adresse. Heute steht er auf Weiss und hat einen Button, der zum Kontaktformular führt. **[Ergänzen: Warum hat dir das besser gefallen?]**
+**Kontakt auf der Startseite:** Der Aufruf «Let’s go.» hatte zuerst einen dunklen Hintergrund und zeigte meine E-Mail-Adresse. Heute steht er auf Weiss und hat einen Button, der zum Kontaktformular führt. Ich will bewusst die Besuchenden aufs Kontaktformular führen.
 
 **Einstieg bei «Über mich»:** Den Text zum Memory liess ich einmal auffälliger gestalten, mit Lime-Marker und violetter Pille. Das gefiel mir weniger gut als vorher, also habe ich es wieder rückgängig gemacht. Später kam ein Portrait dazu, das ich in mehreren Schritten angepasst habe, bis Grösse und Position stimmten.
 
@@ -48,18 +48,18 @@ Bitte bei <section data-module="overview_projects">
 
 gleicher Titel wie bei <h1 class="title"><?= esc_html($title) ?></h1>
 
-So war klar, welches Element gemeint ist und wie es aussehen soll. Beim responsiven Design bin ich gleich vorgegangen: Ich habe die sieben Breakpoints im CSS selbst vorbereitet und vorgegeben, dass alle Regeln dort hineingehören.
+So war klar, welches Element gemeint ist und wie es aussehen soll. Beim responsiven Design bin ich gleich vorgegangen: Ich habe die sieben Breakpoints im CSS von Lea übernommen und vorgegeben, dass alle Regeln dort hineingehören.
 
 **Barrierefreiheit steckt im Detail:** Im neuen Code in layout/header.php bin ich auf aria-label gestossen. Das kannte ich bisher nicht. Nach kurzem Googeln habe ich herausgefunden, dass es für Screenreader gedacht ist, also für Programme, die blinden oder sehbehinderten Menschen die Seite vorlesen.
 
-**WordPress trennt Code und Inhalt:** Als ich Texte aus WordPress über Claude Code ändern wollte, ging das nicht. Ich habe mich gefragt, warum das so ist, und kurz recherchiert. Der Code meines Themes liegt im Repository und damit auch lokal bei mir. Die Inhalte, also Seiten, Projekte und die Texte in den Modulen, liegen dagegen in einer MySQL-Datenbank beim Hoster **[Prüfen: Metanet oder Hostpoint?]**. Claude Code sieht nur die Dateien im Projektordner und kommt deshalb nicht an die Texte heran.
+**WordPress trennt Code und Inhalt:** Als ich Texte aus WordPress über Claude Code ändern wollte, ging das nicht. Ich habe mich gefragt, warum das so ist, und kurz recherchiert. Der Code meines Themes liegt im Repository und damit auch lokal bei mir. Die Inhalte, also Seiten, Projekte und die Texte in den Modulen, liegen dagegen in einer MySQL-Datenbank beim Hoster. Claude Code sieht nur die Dateien im Projektordner und kommt deshalb nicht an die Texte heran.
 
 **KI soll nicht völlig freien Zugriff haben:** Theoretisch liesse sich das über eine API lösen. Dafür bräuchte Claude Code aber Zugangsdaten mit Schreibrechten auf die Live-Seite. Das ist aus vier Gründen problematisch:
 
 - **Zugangsdaten:** Logindaten oder ein API-Schlüssel können unbeabsichtigt sichtbar werden, zum Beispiel in einer Konfigurationsdatei im Repo.
 - **Änderungen an der Live-Seite:** Ein Fehler wäre sofort für alle sichtbar, ohne dass ich ihn vorher prüfen kann.
 - **Datenschutz:** In der Datenbank können auch Personendaten liegen, etwa Benutzerkonten oder Kommentare.
-- **Zu viele Rechte:** Nach dem Prinzip der minimalen Rechte («Least Privilege») sollte ein Tool nur so viel Zugriff bekommen, wie es für die Aufgabe braucht.
+- **Zu viele Rechte:** Nach dem Prinzip der minimalen Rechte sollte ein Tool nur so viel Zugriff bekommen, wie es für die Aufgabe braucht.
 
 ## Schwierigkeiten
 
@@ -73,18 +73,17 @@ So war klar, welches Element gemeint ist und wie es aussehen soll. Beim responsi
 
 ## Ressourcen
 
-- Starter-Theme und Anleitungen aus dem IM5-Unterricht von Lea Moser (FHGR)
+- Starter-Theme und Anleitungen aus dem IM5-Unterricht von Lea 
 - Dokumentation von Carbon Fields
 - PhpStorm, GitHub und GitHub Desktop
 - Vimeo für die eingebetteten Videos
 - Schriften Clash Display (Fontshare) und Inter (SIL Open Font License)
-- **[Ergänzen: weitere Quellen, zum Beispiel Videos, Figma oder Websites]**
 
 ## KI-Einsatz
 
-Ich habe Claude Code (Anthropic) intensiv eingesetzt. Die Basis entstand im November 2026: das eingerichtete Starter-Theme, die ersten Module Hero, Ansatz und Übersicht Projekte sowie die erste Projektseite. **[Ergänzen: Hast du in dieser Phase schon KI verwendet?]**
+Die Basis entstand im November 2026: das eingerichtete Starter-Theme, die ersten Module Hero, Ansatz und Übersicht Projekte sowie die erste Projektseite habe ich gemäss dem Turtorial von Lea gemacht. So verstand ich, wie der Aufbau funktioniert und die einzelenen Dateien mit einander verbunden sind. Dies gab mir ein gutes Verständnis für das Projekt und eine Übersicht.
 
-Ab Mitte Dezember habe ich den grössten Teil des Codes von Claude schreiben lassen, verteilt auf 40 Pull Requests. Rund 70 Prozent der heutigen Zeilen in PHP, CSS und JavaScript stammen aus Commits von Claude. Dazu gehören:
+Ab Mitte Dezember habe ich den grössten Teil des Codes von Claude schreiben lassen, verteilt auf 40 Pull Requests. Dazu gehören:
 
 - die Projektseiten nach Typ und die Seite «Projekte» mit Filter
 - Cursor, Laufschrift, Memory und die Bialetti mit Sprechblase
@@ -93,5 +92,3 @@ Ab Mitte Dezember habe ich den grössten Teil des Codes von Claude schreiben las
 - Fehlersuche und Korrekturen am Code
 
 Von mir kamen die Ideen, Inhalte, Referenzen und gestalterischen Entscheide. Ich habe Ergebnisse beurteilt, Änderungen verlangt und einzelne Stellen selbst im Code angepasst, zum Beispiel beim Cursor und bei den Abständen. Die Änderungen habe ich auf den Server geladen und die Inhalte in WordPress gepflegt.
-
-Auch dieser Text ist mit Hilfe von Claude entstanden, auf Grundlage meiner Notizen und des Projektverlaufs.
