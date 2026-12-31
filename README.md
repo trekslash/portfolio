@@ -61,6 +61,19 @@ So war klar, welches Element gemeint ist und wie es aussehen soll. Beim responsi
 - **Datenschutz:** In der Datenbank können auch Personendaten liegen, etwa Benutzerkonten oder Kommentare.
 - **Zu viele Rechte:** Nach dem Prinzip der minimalen Rechte sollte ein Tool nur so viel Zugriff bekommen, wie es für die Aufgabe braucht.
 
+**Memory
+Auf der Seite «Über mich» wollte ich meine Facts nicht einfach als Liste zeigen. Ein Memory ist verspielter und kreativer.
+Programmiert hat es Claude Code. Danach habe ich mir den Aufbau erklären lassen und den Code angeschaut. PHP liefert die Inhalte, JavaScript merkt sich den Spielstand und setzt Klassen, und CSS macht daraus die Bewegung.
+Beim Lesen des Codes ist mir besonders aufgefallen:
+- set_help_text ist der graue Hilfetext im WordPress-Backend. Damit kann ich den Benutzer:innen erklären, was sie in ein Feld eintragen sollen.
+- nl2br wandelt Zeilenumbrüche aus einem Textfeld in <br> um, damit sie auch auf der Website sichtbar sind.
+- Mit Carbon Fields erfasst man bis zu drei Paare, je mit Kategorie, Fact und Icon oder Bild. Bleibt alles leer, setzt _about.php Standard-Facts ein.
+- memory.php: Eine Schleife gibt jedes Paar zweimal aus, so werden aus 3 Paaren 6 Karten. Beide Karten eines Paars haben dieselbe Nummer in data-pair.
+- Die Klasse .is-flipped dreht die Karte mit rotateY(180deg), und backface-visibility: hidden blendet die abgewandte Seite aus (main.css).
+
+Beim nächsten Mal würde ich mich von Anfang an für Bild oder Icon entscheiden. Jetzt unterstützt der Code beides und ist dadurch länger als nötig.
+Wenn ich früh entscheide, was ich wirklich brauche, bleibt der Code schlanker und übersichtlicher.
+
 ## Schwierigkeiten
 
 **Vom Code zur Live-Seite:** GitHub, GitHub Desktop, PhpStorm, der Server und WordPress müssen zusammenspielen. Ein gemergter Pull Request ist noch nicht online, denn ich muss die geänderten Dateien zuerst holen und per FTP hochladen. Neue Module muss ich danach in WordPress noch auf der Seite einfügen. Einmal waren meine Anpassungen am Cursor auf der Website nicht zu sehen. Seither haben CSS und JavaScript eine Versionsnummer, damit der Browser keine alte Fassung aus dem Zwischenspeicher zeigt.
