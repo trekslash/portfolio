@@ -69,8 +69,6 @@ So war klar, welches Element gemeint ist und wie es aussehen soll. Beim responsi
 
 **Responsives Design erst am Schluss:** Die Seite war lange vor allem für den Desktop gestaltet, und einzelne Regeln für kleinere Bildschirme waren im CSS verstreut. Am Ende mussten alle Seiten angepasst und die Regeln neu geordnet werden.
 
-**[Ergänzen: Was war für dich persönlich am schwierigsten, und wie bist du damit umgegangen?]**
-
 ## Ressourcen
 
 - Starter-Theme und Anleitungen aus dem IM5-Unterricht von Lea 
