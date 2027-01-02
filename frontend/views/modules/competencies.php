@@ -5,15 +5,8 @@ $images = $data['images'];
 
 <section data-module="competencies"<?= empty($images) ? ' class="no-photos"' : '' ?>>
     <div class="content">
-        <?php if (!empty($data['eyebrow'])) : ?>
-            <p class="eyebrow"><?= esc_html($data['eyebrow']) ?></p>
-        <?php endif; ?>
 
         <h2 class="title"><?= nl2br(esc_html($data['title'] ?: 'Kompetenzen')) ?></h2>
-
-        <?php if (!empty($data['text'])) : ?>
-            <p class="text"><?= nl2br(esc_html($data['text'])) ?></p>
-        <?php endif; ?>
 
         <ol class="items">
             <?php foreach ($data['items'] as $item) : ?>

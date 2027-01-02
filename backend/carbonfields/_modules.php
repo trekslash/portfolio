@@ -21,7 +21,6 @@ Container::make('post_meta', 'Module')
                         'left'  => 'Nach links (wie im Beispielvideo)',
                         'right' => 'Nach rechts',
                     ]),
-                Field::make('textarea', 'subline', 'Subline'),
                 Field::make('image', 'image', 'Bild')->set_required(),
             ])
 
@@ -68,8 +67,6 @@ Container::make('post_meta', 'Module')
             ->add_fields('all_projects', 'Alle Projekte', [
                 Field::make('text', 'title', 'Titel')
                     ->set_help_text('Leer lassen = Seitentitel'),
-                Field::make('textarea', 'text', 'Text rechts')
-                    ->set_help_text('Optionaler kurzer Text neben dem Titel'),
             ])
 
 
@@ -109,10 +106,8 @@ Container::make('post_meta', 'Module')
 
             // → competencies (Über mich: Kompetenzen mit 3 Fotos)
             ->add_fields('competencies', 'Kompetenzen', [
-                Field::make('text', 'eyebrow', 'Eyebrow'),
                 Field::make('textarea', 'title', 'Titel')
                     ->set_help_text('Zeilenumbruch = neue Zeile im Titel'),
-                Field::make('textarea', 'text', 'Text'),
                 Field::make('complex', 'items', 'Kompetenzen')
                     ->set_help_text('Leer lassen = Kamera, Schnitt, Colorgrading, WordPress, Pagebuilder')
                     ->setup_labels(['plural_name' => 'Kompetenzen', 'singular_name' => 'Kompetenz'])

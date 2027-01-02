@@ -15,9 +15,6 @@ $filters = [
 <section data-module="all_projects">
     <header class="intro">
         <h1 class="title"><?= esc_html($title) ?></h1>
-        <?php if (!empty($data['text'])) : ?>
-            <p class="text"><?= nl2br(esc_html($data['text'])) ?></p>
-        <?php endif; ?>
         <?php if ($count) : ?>
             <div class="filter" role="group" aria-label="Projekte filtern">
                 <?php foreach ($filters as $value => $label) : ?>
