@@ -16,7 +16,7 @@ Auf der Seite «Projekte» lassen sich alle Arbeiten nach Film, Fotografie und W
 
 ## Umsetzung
 
-Grundlage für das Theme war das Starter-Theme aus dem Unterricht. Es trennt Backend und Frontend in zwei Ordner. Als Design Grundlage diente mein Gestaltungsentwurf im Figma. dort legte ich die Struktur, Schrift und Farbe fest. 
+Grundlage für das Theme war das Starter-Theme aus dem Unterricht. Es trennt Backend und Frontend in zwei Ordner. Als Design Grundlage diente mein Gestaltungsentwurf im Figma. Dort legte ich die Struktur, Schrift und Farbe fest. 
 
 - **Projekte** sind ein eigener Inhaltstyp (Custom Post Type) mit Kategorien. Der Projekttyp Fotografie, Video oder Webdesign bestimmt, welche Medienfelder im Backend erscheinen und wie die Projektseite aufgebaut ist.
 - **Die Seiten** sind ein Modulbaukasten mit Carbon Fields. Module wie Hero, Ansatz, Übersicht Projekte, Memory, Kompetenzen oder Kontaktformular füge ich im Backend hinzu und fülle sie dort mit Inhalt.
@@ -30,11 +30,7 @@ Grundlage für das Theme war das Starter-Theme aus dem Unterricht. Es trennt Bac
 
 **Weiterführende Projekte:** Am Schluss jeder Projektseite wollte ich zuerst auf ein weiteres Projekt verweisen. Danach habe ich entschieden, dass es mindestens zwei sein sollen. Wähle ich keine aus, ergänzt das Theme sie automatisch.
 
-**Die Bialetti:** Im Header stand lange nur der Platzhalter «hier kommt das bialetti». Daraus wurde zuerst eine Zeichnung, dann eine Zeichnung mit Sprechblase und schliesslich ein Link zum Kontaktformular.
-
 **Kontakt auf der Startseite:** Der Aufruf «Let’s go.» hatte zuerst einen dunklen Hintergrund und zeigte meine E-Mail-Adresse. Heute steht er auf Weiss und hat einen Button, der zum Kontaktformular führt. Ich will bewusst die Besuchenden aufs Kontaktformular führen.
-
-**Einstieg bei «Über mich»:** Den Text zum Memory liess ich einmal auffälliger gestalten, mit Lime-Marker und violetter Pille. Das gefiel mir weniger gut als vorher, also habe ich es wieder rückgängig gemacht. Später kam ein Portrait dazu, das ich in mehreren Schritten angepasst habe, bis Grösse und Position stimmten.
 
 ## Learnings
 
@@ -61,18 +57,15 @@ So war klar, welches Element gemeint ist und wie es aussehen soll. Beim responsi
 - **Datenschutz:** In der Datenbank können auch Personendaten liegen, etwa Benutzerkonten oder Kommentare.
 - **Zu viele Rechte:** Nach dem Prinzip der minimalen Rechte sollte ein Tool nur so viel Zugriff bekommen, wie es für die Aufgabe braucht.
 
-**Memory
+**Memory-Spiel**
 Auf der Seite «Über mich» wollte ich meine Facts nicht einfach als Liste zeigen. Ein Memory ist verspielter und kreativer.
 Programmiert hat es Claude Code. Danach habe ich mir den Aufbau erklären lassen und den Code angeschaut. PHP liefert die Inhalte, JavaScript merkt sich den Spielstand und setzt Klassen, und CSS macht daraus die Bewegung.
 Beim Lesen des Codes ist mir besonders aufgefallen:
 - set_help_text ist der graue Hilfetext im WordPress-Backend. Damit kann ich den Benutzer:innen erklären, was sie in ein Feld eintragen sollen.
 - nl2br wandelt Zeilenumbrüche aus einem Textfeld in <br> um, damit sie auch auf der Website sichtbar sind.
-- Mit Carbon Fields erfasst man bis zu drei Paare, je mit Kategorie, Fact und Icon oder Bild. Bleibt alles leer, setzt _about.php Standard-Facts ein.
+- Mit Carbon Fields erfasst man die Paare, je mit Kategorie, Fact und Icon oder Bild. Bleibt alles leer, setzt _about.php Standard-Facts ein.
 - memory.php: Eine Schleife gibt jedes Paar zweimal aus, so werden aus 3 Paaren 6 Karten. Beide Karten eines Paars haben dieselbe Nummer in data-pair.
 - Die Klasse .is-flipped dreht die Karte mit rotateY(180deg), und backface-visibility: hidden blendet die abgewandte Seite aus (main.css).
-
-Beim nächsten Mal würde ich mich von Anfang an für Bild oder Icon entscheiden. Jetzt unterstützt der Code beides und ist dadurch länger als nötig.
-Wenn ich früh entscheide, was ich wirklich brauche, bleibt der Code schlanker und übersichtlicher.
 
 ## Schwierigkeiten
 
@@ -84,7 +77,8 @@ Wenn ich früh entscheide, was ich wirklich brauche, bleibt der Code schlanker u
 
 ## Ressourcen
 
-- Starter-Theme und Anleitungen aus dem IM5-Unterricht von Lea 
+- Starter-Theme und Anleitungen aus dem IM5-Unterricht von Lea
+- Figma-Design
 - Dokumentation von Carbon Fields
 - PhpStorm, GitHub und GitHub Desktop
 - Vimeo für die eingebetteten Videos
