@@ -88,7 +88,7 @@ Beim Lesen des Codes ist mir besonders aufgefallen:
 
 Die Basis entstand im November 2026: das eingerichtete Starter-Theme, die ersten Module Hero, Ansatz und Übersicht Projekte sowie die erste Projektseite habe ich gemäss dem Turtorial von Lea gemacht. So verstand ich, wie der Aufbau funktioniert und die einzelenen Dateien mit einander verbunden sind. Dies gab mir ein gutes Verständnis für das Projekt und eine Übersicht.
 
-Ab Mitte Dezember habe ich den grössten Teil des Codes von Claude schreiben lassen. Dazu gehören:
+Ich arbeite bewusst mit Claude Code, um zu sehen, was es alles kann und wie ich es am besten einsetzen kann. Ab Mitte Dezember habe ich den grössten Teil des Codes von Claude schreiben lassen. Dazu gehören:
 
 - die Projektseiten nach Typ und die Seite «Projekte» mit Filter
 - Cursor, Laufschrift, Memory und die Bialetti mit Sprechblase
