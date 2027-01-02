@@ -1907,12 +1907,6 @@
             aspect-ratio: 30.25 / 24.6875;
         }
 
-        & > .subline {
-            grid-column: 1;
-            grid-row: 3;
-            padding-left: 0;
-            max-width: none;
-        }
 
         & > .scroll {
             grid-column: 1;
