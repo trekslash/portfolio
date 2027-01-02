@@ -234,3 +234,21 @@ const initMemory = () => {
 };
 
 initMemory();
+
+
+// → Burger-Menü
+function initBurger() {
+    const burger = document.querySelector('.burger');
+    const menu = document.querySelector('[data-layout="header"] .nav-container');
+
+    if (!burger || !menu) {
+        return;
+    }
+
+    burger.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('is-open');
+        burger.setAttribute('aria-expanded', String(isOpen));
+    });
+}
+
+initBurger();

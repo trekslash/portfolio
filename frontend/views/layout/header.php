@@ -8,7 +8,12 @@ $current_path = untrailingslashit(strtok($_SERVER['REQUEST_URI'] ?? '/', '?'));
     <a class="logo-link" href="<?= esc_url(home_url('/')) ?>" aria-label="Zur Startseite">
         <img class="logo" src="<?= $logo['src'] ?>" alt="<?= $logo['alt'] ?>">
     </a>
-    <nav class="nav-container">
+    <button type="button" class="burger" aria-label="Menü" aria-expanded="false" aria-controls="main-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <nav class="nav-container" id="main-menu">
         <ul class="nav">
             <?php foreach ($menu as $item) : ?>
                 <?php $is_current = untrailingslashit((string) wp_parse_url($item['url'], PHP_URL_PATH)) === $current_path; ?>
